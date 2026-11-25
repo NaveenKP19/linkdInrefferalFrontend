@@ -1,0 +1,124 @@
+<div class="campaign-dialog">
+  <h2 mat-dialog-title>{{ data.mode === 'add' ? 'Plan campaign' : 'Edit campaign' }}</h2>
+
+  <mat-dialog-content>
+    <div class="alert alert-warning py-2 small">
+      <i class="bi bi-shield-check me-1"></i>
+      Campaigns are for planning and tracking only. ReferLink never sends messages automatically.
+    </div>
+
+    <form [formGroup]="form" novalidate>
+      <div class="row g-2">
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-label>Campaign name</mat-label>
+            <input matInput formControlName="name" />
+            @if (hasError('name', 'required')) {
+              <mat-error>Campaign name is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-label>Description</mat-label>
+            <textarea matInput rows="2" formControlName="description"></textarea>
+            @if (hasError('description', 'required')) {
+              <mat-error>Description is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              @for (status of statuses; track status) {
+                <mat-option [value]="status">{{ status }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline">
+            <mat-label>Channel</mat-label>
+            <mat-select formControlName="channel">
+              @for (channel of channels; track channel) {
+                <mat-option [value]="channel">{{ channel }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-label>Audience</mat-label>
+            <input matInput formControlName="audience" placeholder="Engineering · 8 people" />
+            @if (hasError('audience', 'required')) {
+              <mat-error>Audience is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Scheduled date</mat-label>
+            <input matInput type="date" formControlName="scheduledDate" />
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Start date</mat-label>
+            <input matInput type="date" formControlName="startDate" />
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Completed date</mat-label>
+            <input matInput type="date" formControlName="completedDate" />
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Messages sent</mat-label>
+            <input matInput type="number" min="0" formControlName="sentCount" />
+            @if (hasError('sentCount', 'min')) {
+              <mat-error>Enter zero or more.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Responses</mat-label>
+            <input matInput type="number" min="0" formControlName="responseCount" />
+            @if (hasError('responseCount', 'min')) {
+              <mat-error>Enter zero or more.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Template ID</mat-label>
+            <input matInput type="number" min="1" formControlName="templateId" />
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-label>Tags</mat-label>
+            <input matInput formControlName="tags" placeholder="Design, Q4" />
+            <mat-hint>Separate tags with commas.</mat-hint>
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-label>Notes</mat-label>
+            <textarea matInput rows="3" formControlName="notes"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="btn btn-outline-secondary" type="button" (click)="cancel()">Cancel</button>
+    <button class="btn btn-primary" type="button" (click)="onSubmit()">
+      {{ data.mode === 'add' ? 'Plan campaign' : 'Save changes' }}
+    </button>
+  </mat-dialog-actions>
+</div>

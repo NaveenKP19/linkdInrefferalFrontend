@@ -1,0 +1,133 @@
+.opportunities-page {
+  &__sample {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.7rem;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.09);
+    color: #92400e;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  &__toolbar {
+    align-items: center;
+  }
+
+  &__filters {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--rl-border);
+  }
+
+  &__body {
+    padding: 1.25rem;
+  }
+}
+
+.opportunity-card {
+  height: 100%;
+  padding: 1.1rem;
+  border: 1px solid var(--rl-border);
+  border-radius: var(--rl-radius);
+  background: var(--rl-surface);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    border-color: rgba(79, 70, 229, 0.35);
+    box-shadow: var(--rl-shadow);
+    transform: translateY(-2px);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+
+  &__role {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  &__company,
+  &__location,
+  &__contact {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.45rem 0 0;
+    color: var(--rl-text-muted);
+    font-size: 0.78rem;
+  }
+
+  &__score {
+    margin-top: 1rem;
+    font-size: 0.72rem;
+
+    .progress {
+      height: 7px;
+      margin-top: 0.35rem;
+    }
+  }
+
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+
+    span {
+      padding: 0.2rem 0.5rem;
+      border-radius: 999px;
+      background: var(--rl-background);
+      color: var(--rl-secondary);
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+
+    span {
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      background: rgba(79, 70, 229, 0.08);
+      color: var(--rl-primary);
+      font-size: 0.66rem;
+      font-weight: 600;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rl-border);
+  }
+}
+
+:host ::ng-deep .opportunity-card__score--high {
+  background-color: var(--rl-success);
+}
+
+:host ::ng-deep .opportunity-card__score--medium {
+  background-color: var(--rl-info);
+}
+
+:host ::ng-deep .opportunity-card__score--low {
+  background-color: var(--rl-warning);
+}

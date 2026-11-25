@@ -1,0 +1,160 @@
+<div class="rl-page settings-page">
+  <app-page-header
+    title="Settings"
+    description="Personalize ReferLink without changing your stored account data."
+  >
+    <span class="settings-page__notice">
+      <i class="bi bi-shield-check"></i>
+      Preferences are saved to your ReferLink account
+    </span>
+    <button class="btn btn-outline-secondary" type="button" (click)="settings.reset()">
+      <i class="bi bi-arrow-counterclockwise me-1"></i>
+      Reset defaults
+    </button>
+  </app-page-header>
+
+  <div class="row g-3">
+    <div class="col-12 col-xl-7">
+      <article class="rl-card settings-page__card">
+        <h2 class="rl-section-title">Notifications</h2>
+        <p class="rl-muted">Choose which reminders ReferLink should surface for your account.</p>
+
+        <div class="settings-page__option">
+          <div>
+            <strong>Email notifications</strong>
+            <p>Show email reminders for referral activity.</p>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="emailNotifications"
+              [checked]="settings.emailNotifications()"
+              (change)="settings.setEmailNotifications($any($event.target).checked)"
+            />
+            <label class="visually-hidden" for="emailNotifications">Email notifications</label>
+          </div>
+        </div>
+
+        <div class="settings-page__option">
+          <div>
+            <strong>Follow-up reminders</strong>
+            <p>Keep due and overdue follow-ups visible on the dashboard.</p>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="reminderNotifications"
+              [checked]="settings.reminderNotifications()"
+              (change)="settings.setReminderNotifications($any($event.target).checked)"
+            />
+            <label class="visually-hidden" for="reminderNotifications">Follow-up reminders</label>
+          </div>
+        </div>
+
+        <div class="settings-page__option">
+          <div>
+            <strong>Weekly digest</strong>
+            <p>Offer a weekly summary of your referral pipeline.</p>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="weeklyDigest"
+              [checked]="settings.weeklyDigest()"
+              (change)="settings.setWeeklyDigest($any($event.target).checked)"
+            />
+            <label class="visually-hidden" for="weeklyDigest">Weekly digest</label>
+          </div>
+        </div>
+      </article>
+
+      <article class="rl-card settings-page__card mt-3">
+        <h2 class="rl-section-title">Privacy</h2>
+        <p class="rl-muted">Control what is shown across your ReferLink workspace.</p>
+
+        <div class="settings-page__option">
+          <div>
+            <strong>Show profile to connections</strong>
+            <p>Display your ReferLink profile summary to people in your network.</p>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="showProfileToConnections"
+              [checked]="settings.showProfileToConnections()"
+              (change)="settings.setShowProfileToConnections($any($event.target).checked)"
+            />
+            <label class="visually-hidden" for="showProfileToConnections">Show profile</label>
+          </div>
+        </div>
+
+        <div class="settings-page__option">
+          <div>
+            <strong>Compact tables</strong>
+            <p>Reduce row spacing across list views.</p>
+          </div>
+          <div class="form-check form-switch">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              role="switch"
+              id="compactTables"
+              [checked]="settings.compactTables()"
+              (change)="settings.setCompactTables($any($event.target).checked)"
+            />
+            <label class="visually-hidden" for="compactTables">Compact tables</label>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-12 col-xl-5">
+      <article class="rl-card settings-page__card">
+        <h2 class="rl-section-title">Appearance</h2>
+        <p class="rl-muted">Pick the theme that feels best for your workflow.</p>
+
+        <div class="settings-page__themes">
+          @for (theme of themes; track theme.value) {
+            <label class="settings-page__theme" [class.is-active]="settings.theme() === theme.value">
+              <input
+                type="radio"
+                name="theme"
+                [value]="theme.value"
+                [checked]="settings.theme() === theme.value"
+                (change)="setTheme($event)"
+              />
+              <i class="bi" [ngClass]="theme.icon"></i>
+              <span>{{ theme.label }}</span>
+            </label>
+          }
+        </div>
+      </article>
+
+      <article class="rl-card settings-page__card mt-3">
+        <h2 class="rl-section-title">Integrations</h2>
+        <p class="rl-muted">These connections are intentionally left unconfigured in this build.</p>
+
+        @for (integration of integrations; track integration.name) {
+          <div class="settings-page__integration">
+            <span class="settings-page__integration-icon">
+              <i class="bi" [ngClass]="integration.icon"></i>
+            </span>
+            <div>
+              <strong>{{ integration.name }}</strong>
+              <p>{{ integration.description }}</p>
+            </div>
+            <span class="badge text-bg-secondary">{{ integration.state }}</span>
+          </div>
+        }
+      </article>
+    </div>
+  </div>
+</div>

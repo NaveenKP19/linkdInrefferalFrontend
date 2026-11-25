@@ -1,0 +1,166 @@
+<div class="rl-page opportunities-page">
+  <app-page-header
+    title="Referral Opportunities"
+    description="Track roles where your network can make an introduction."
+  >
+    <button class="btn btn-primary" type="button" (click)="openAddDialog()">
+      <i class="bi bi-plus-lg me-1"></i>
+      Add opportunity
+    </button>
+  </app-page-header>
+
+  <section class="row g-3 mb-3" aria-label="Opportunity statistics">
+    @for (stat of data.stats(); track stat.key) {
+      <div class="col-12 col-sm-6 col-xl-3">
+        <app-stat-card
+          [label]="stat.label"
+          [value]="stat.value"
+          [icon]="stat.icon"
+          [description]="stat.description"
+          [tone]="stat.tone"
+        />
+      </div>
+    }
+  </section>
+
+  <article class="rl-card table-card">
+    <header class="card-header-row opportunities-page__toolbar">
+      <div>
+        <h2 class="rl-section-title">Opportunity pipeline</h2>
+        <p class="rl-muted">Review fit, ownership, and next steps at a glance.</p>
+      </div>
+      @if (hasActiveFilters()) {
+        <button class="btn btn-sm btn-outline-secondary" type="button" (click)="clearFilters()">
+          <i class="bi bi-x-circle me-1"></i>
+          Clear filters
+        </button>
+      }
+    </header>
+
+    <div class="opportunities-page__filters">
+      <app-search-filter
+        placeholder="Search company, role, contact, tag..."
+        [filters]="filters"
+        (searchChange)="onSearchChange($event)"
+        (filterChange)="onFilterChange($event)"
+      />
+    </div>
+
+    <div class="opportunities-page__body">
+      @if (filteredOpportunities().length === 0) {
+        <app-empty-state
+          icon="bi bi-briefcase"
+          title="No opportunities found"
+          message="Try a different search or add a new opportunity to your pipeline."
+        />
+      } @else {
+        <section class="row g-3" aria-label="Referral opportunities">
+          @for (opportunity of filteredOpportunities(); track opportunity.id) {
+            <div class="col-12 col-lg-6 col-xxl-4">
+              <article class="opportunity-card">
+                <header class="opportunity-card__header">
+                  <app-status-badge [status]="opportunity.status" />
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-light border"
+                    [matMenuTriggerFor]="opportunityMenu"
+                    [attr.aria-label]="'Actions for ' + opportunity.role"
+                  >
+                    <i class="bi bi-three-dots"></i>
+                  </button>
+
+                  <mat-menu #opportunityMenu="matMenu">
+                    <button type="button" mat-menu-item (click)="openViewDialog(opportunity)">
+                      <i class="bi bi-eye me-2"></i>
+                      View details
+                    </button>
+                    <button type="button" mat-menu-item (click)="openEditDialog(opportunity)">
+                      <i class="bi bi-pencil me-2"></i>
+                      Edit opportunity
+                    </button>
+                    <button type="button" mat-menu-item (click)="openPosting(opportunity)">
+                      <i class="bi bi-box-arrow-up-right me-2"></i>
+                      Open job posting
+                    </button>
+                    <button type="button" mat-menu-item (click)="archive(opportunity)">
+                      <i class="bi bi-archive me-2"></i>
+                      Archive
+                    </button>
+                    <button type="button" mat-menu-item (click)="confirmDelete(opportunity)">
+                      <i class="bi bi-trash me-2"></i>
+                      Remove
+                    </button>
+                  </mat-menu>
+                </header>
+
+                <h3 class="opportunity-card__role">{{ opportunity.role }}</h3>
+                <p class="opportunity-card__company">
+                  <i class="bi bi-buildings"></i>
+                  {{ opportunity.company }}
+                </p>
+                <p class="opportunity-card__location">
+                  <i class="bi bi-geo-alt"></i>
+                  {{ opportunity.location }}
+                </p>
+
+                <div class="opportunity-card__score">
+                  <div class="d-flex justify-content-between">
+                    <span>Match score</span>
+                    <strong>{{ opportunity.matchScore }}%</strong>
+                  </div>
+                  <div class="progress" aria-hidden="true">
+                    <div
+                      class="progress-bar"
+                      [ngClass]="scoreClass(opportunity.matchScore)"
+                      [style.width.%]="opportunity.matchScore"
+                    ></div>
+                  </div>
+                </div>
+
+                <div class="opportunity-card__meta">
+                  <span>{{ opportunity.employmentType }}</span>
+                  <span>{{ opportunity.workMode }}</span>
+                  @if (opportunity.salaryRange) {
+                    <span>{{ opportunity.salaryRange }}</span>
+                  }
+                </div>
+
+                @if (opportunity.contactName) {
+                  <p class="opportunity-card__contact">
+                    <i class="bi bi-person-check"></i>
+                    {{ opportunity.contactName }}
+                  </p>
+                }
+
+                @if (opportunity.tags.length) {
+                  <div class="opportunity-card__tags">
+                    @for (tag of opportunity.tags; track tag) {
+                      <span>{{ tag }}</span>
+                    }
+                  </div>
+                }
+
+                <footer class="opportunity-card__actions">
+                  <button
+                    class="btn btn-sm btn-primary"
+                    type="button"
+                    (click)="createReferral(opportunity)"
+                  >
+                    Create referral
+                  </button>
+                  <button
+                    class="btn btn-sm btn-outline-secondary"
+                    type="button"
+                    (click)="openViewDialog(opportunity)"
+                  >
+                    Details
+                  </button>
+                </footer>
+              </article>
+            </div>
+          }
+        </section>
+      }
+    </div>
+  </article>
+</div>

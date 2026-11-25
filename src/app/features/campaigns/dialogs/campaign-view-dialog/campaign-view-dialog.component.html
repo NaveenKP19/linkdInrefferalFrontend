@@ -1,0 +1,96 @@
+<div class="campaign-view">
+  <h2 mat-dialog-title>Campaign details</h2>
+
+  <mat-dialog-content>
+    <div class="campaign-view__intro">
+      <div>
+        <h3>{{ campaign.name }}</h3>
+        <p>{{ campaign.description }}</p>
+      </div>
+      <app-status-badge [status]="campaign.status" />
+    </div>
+
+    <div class="campaign-view__metrics">
+      <div>
+        <span>Messages sent</span>
+        <strong>{{ campaign.sentCount }}</strong>
+      </div>
+      <div>
+        <span>Responses</span>
+        <strong>{{ campaign.responseCount }}</strong>
+      </div>
+      <div>
+        <span>Response rate</span>
+        <strong>{{ responseRate }}%</strong>
+      </div>
+    </div>
+
+    <dl class="campaign-view__details">
+      <div>
+        <dt>Channel</dt>
+        <dd>{{ campaign.channel }}</dd>
+      </div>
+      <div>
+        <dt>Audience</dt>
+        <dd>{{ campaign.audience }}</dd>
+      </div>
+      <div>
+        <dt>Scheduled</dt>
+        <dd>
+          @if (campaign.scheduledDate) {
+            {{ campaign.scheduledDate | date: 'mediumDate' }}
+          } @else {
+            <span class="rl-muted">Not scheduled</span>
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Started</dt>
+        <dd>
+          @if (campaign.startDate) {
+            {{ campaign.startDate | date: 'mediumDate' }}
+          } @else {
+            <span class="rl-muted">Not started</span>
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Completed</dt>
+        <dd>
+          @if (campaign.completedDate) {
+            {{ campaign.completedDate | date: 'mediumDate' }}
+          } @else {
+            <span class="rl-muted">In progress</span>
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Template</dt>
+        <dd>
+          @if (campaign.templateId) {
+            #{{ campaign.templateId }}
+          } @else {
+            <span class="rl-muted">No template linked</span>
+          }
+        </dd>
+      </div>
+      <div class="campaign-view__details-wide">
+        <dt>Tags</dt>
+        <dd>{{ campaign.tags.length ? campaign.tags.join(', ') : 'None' }}</dd>
+      </div>
+      <div class="campaign-view__details-wide">
+        <dt>Notes</dt>
+        <dd>{{ campaign.notes || 'No notes added.' }}</dd>
+      </div>
+    </dl>
+
+    <p class="campaign-view__notice">
+      <i class="bi bi-shield-check"></i>
+      Review and send every message manually. ReferLink does not automate outreach.
+    </p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="btn btn-primary" type="button" (click)="close()">Close</button>
+  </mat-dialog-actions>
+</div>

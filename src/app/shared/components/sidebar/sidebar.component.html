@@ -1,0 +1,86 @@
+<div
+  class="sidebar"
+  [class.sidebar--collapsed]="collapsed()"
+  [class.sidebar--mobile]="mobile()"
+>
+  <a class="sidebar__brand" routerLink="/dashboard" (click)="onNavigate()">
+    <span class="sidebar__logo"><i class="bi bi-link-45deg"></i></span>
+    @if (!collapsed()) {
+      <span class="sidebar__brand-copy">
+        <strong>ReferLink</strong>
+        <small>Your Career, Connected.</small>
+      </span>
+    }
+  </a>
+
+  <nav class="sidebar__nav" aria-label="Main navigation">
+    @if (!collapsed()) {
+      <span class="sidebar__label">Main menu</span>
+    }
+
+    @for (item of mainItems; track item.route) {
+      <a
+        class="sidebar__link"
+        [routerLink]="item.route"
+        routerLinkActive="sidebar__link--active"
+        [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+        [matTooltip]="item.label"
+        [matTooltipDisabled]="!collapsed()"
+        matTooltipPosition="right"
+        matTooltipClass="rl-tooltip"
+        (click)="onNavigate()"
+      >
+        <i class="sidebar__icon bi" [ngClass]="item.icon"></i>
+        @if (!collapsed()) {
+          <span class="sidebar__text">{{ item.label }}</span>
+        }
+      </a>
+    }
+
+    @if (!collapsed()) {
+      <span class="sidebar__label sidebar__label--spaced">Account</span>
+    } @else {
+      <span class="sidebar__divider"></span>
+    }
+
+    @for (item of accountItems; track item.route) {
+      <a
+        class="sidebar__link"
+        [routerLink]="item.route"
+        routerLinkActive="sidebar__link--active"
+        [matTooltip]="item.label"
+        [matTooltipDisabled]="!collapsed()"
+        matTooltipPosition="right"
+        matTooltipClass="rl-tooltip"
+        (click)="onNavigate()"
+      >
+        <i class="sidebar__icon bi" [ngClass]="item.icon"></i>
+        @if (!collapsed()) {
+          <span class="sidebar__text">{{ item.label }}</span>
+        }
+      </a>
+    }
+
+    <button
+      type="button"
+      class="sidebar__link sidebar__link--button"
+      [matTooltip]="'Logout'"
+      [matTooltipDisabled]="!collapsed()"
+      matTooltipPosition="right"
+      matTooltipClass="rl-tooltip"
+      (click)="logout.emit()"
+    >
+      <i class="sidebar__icon bi bi-box-arrow-right"></i>
+      @if (!collapsed()) {
+        <span class="sidebar__text">Logout</span>
+      }
+    </button>
+  </nav>
+
+  @if (!collapsed()) {
+    <div class="sidebar__footer">
+      <span class="sidebar__footer-dot"></span>
+      <span>ReferLink workspace</span>
+    </div>
+  }
+</div>

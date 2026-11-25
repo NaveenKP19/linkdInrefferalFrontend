@@ -1,0 +1,23 @@
+<div class="search-filter">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Search</mat-label>
+    <input
+      matInput
+      type="search"
+      [attr.placeholder]="placeholder()"
+      (input)="onSearchInput($event)"
+    />
+  </mat-form-field>
+
+  @for (filter of filters(); track filter.key) {
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ filter.label }}</mat-label>
+      <mat-select (selectionChange)="filterChange.emit({ key: filter.key, value: $event.value })">
+        <mat-option value="">All</mat-option>
+        @for (option of filter.options; track option.value) {
+          <mat-option [value]="option.value">{{ option.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  }
+</div>

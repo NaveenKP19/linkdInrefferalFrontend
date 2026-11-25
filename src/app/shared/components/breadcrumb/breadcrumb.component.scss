@@ -1,0 +1,33 @@
+.rl-breadcrumb {
+  margin-bottom: 0.5rem;
+
+  .breadcrumb {
+    margin: 0;
+    padding: 0;
+    font-size: 0.72rem;
+  }
+
+  .breadcrumb-item {
+    display: flex;
+    align-items: center;
+
+    & + .breadcrumb-item::before {
+      content: '/';
+      color: var(--rl-border);
+    }
+
+    a {
+      color: var(--rl-text-muted);
+      text-decoration: none;
+
+      &:hover {
+        color: var(--rl-primary);
+      }
+    }
+
+    &.active span {
+      color: var(--rl-text);
+      font-weight: 600;
+    }
+  }
+}

@@ -1,27 +1,211 @@
-
-/* Angular Material */
 @use '@angular/material' as mat;
+@use './styles/tokens' as *;
+@use './styles/mixins' as *;
 
-/* Angular Material Theme */
 html {
   height: 100%;
 
-  @include mat.theme((
-    color: (
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
-    ),
-    typography: Roboto,
-    density: 0,
-  ));
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Inter,
+      density: 0,
+    )
+  );
 }
 
-/* Global styles */
 body {
-  color-scheme: light;
-  background-color: var(--mat-sys-surface);
-  color: var(--mat-sys-on-surface);
-  font: var(--mat-sys-body-medium);
+  min-height: 100%;
   margin: 0;
-  height: 100%;
+  background: var(--rl-background);
+  color: var(--rl-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--rl-text);
+  font-family: 'Inter', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--rl-primary);
+}
+
+.btn {
+  min-height: 38px;
+  border-radius: var(--rl-radius-sm);
+  font-size: 0.86rem;
+  font-weight: 600;
+
+  @include focus-ring;
+}
+
+.btn-primary {
+  --bs-btn-color: #ffffff;
+  --bs-btn-bg: var(--rl-primary);
+  --bs-btn-border-color: var(--rl-primary);
+  --bs-btn-hover-color: #ffffff;
+  --bs-btn-hover-bg: var(--rl-primary-hover);
+  --bs-btn-hover-border-color: var(--rl-primary-hover);
+  --bs-btn-focus-shadow-rgb: 79, 70, 229;
+  --bs-btn-active-color: #ffffff;
+  --bs-btn-active-bg: var(--rl-primary-hover);
+  --bs-btn-active-border-color: var(--rl-primary-hover);
+  --bs-btn-disabled-color: #ffffff;
+  --bs-btn-disabled-bg: var(--rl-primary);
+  --bs-btn-disabled-border-color: var(--rl-primary);
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--rl-text);
+  --bs-btn-border-color: var(--rl-border);
+  --bs-btn-hover-color: var(--rl-primary);
+  --bs-btn-hover-bg: rgba(79, 70, 229, 0.06);
+  --bs-btn-hover-border-color: rgba(79, 70, 229, 0.35);
+  --bs-btn-active-color: var(--rl-primary);
+  --bs-btn-active-bg: rgba(79, 70, 229, 0.1);
+  --bs-btn-active-border-color: rgba(79, 70, 229, 0.45);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--rl-radius-sm);
+  background: transparent;
+  color: var(--rl-text-muted);
+  font-size: 1.05rem;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+
+  &:hover {
+    border-color: var(--rl-border);
+    background: var(--rl-background);
+    color: var(--rl-primary);
+  }
+}
+
+.form-control,
+.form-select {
+  border-color: var(--rl-border);
+  border-radius: var(--rl-radius-sm);
+  color: var(--rl-text);
+
+  &:focus {
+    border-color: var(--rl-primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+  }
+}
+
+.rl-card {
+  @include card;
+}
+
+.rl-page {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1.5rem;
+
+  @media (min-width: 992px) {
+    padding: 2rem;
+  }
+}
+
+.rl-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.rl-muted {
+  color: var(--rl-text-muted);
+}
+
+.rl-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 240px;
+  padding: 2rem;
+  text-align: center;
+
+  i {
+    font-size: 2rem;
+    color: var(--rl-primary);
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  p {
+    max-width: 420px;
+    margin: 0;
+    color: var(--rl-text-muted);
+  }
+}
+
+.mat-mdc-menu-panel.rl-menu {
+  min-width: 240px;
+  margin-top: 8px;
+  border: 1px solid var(--rl-border);
+  border-radius: var(--rl-radius);
+  box-shadow: var(--rl-shadow);
+}
+
+.mat-mdc-tooltip.rl-tooltip {
+  --mdc-plain-tooltip-container-color: #1e293b;
+  --mdc-plain-tooltip-supporting-text-color: #ffffff;
+}
+
+:root.rl-theme-dark {
+  .form-control,
+  .form-select {
+    background-color: var(--rl-surface);
+    color: var(--rl-text);
+  }
+
+  .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--rl-text);
+    --bs-table-border-color: var(--rl-border);
+    --bs-table-hover-bg: rgba(148, 163, 184, 0.08);
+  }
+
+  .btn-light {
+    --bs-btn-bg: var(--rl-surface);
+    --bs-btn-border-color: var(--rl-border);
+    --bs-btn-color: var(--rl-text);
+  }
+}
+
+:root.rl-compact-tables {
+  .table > :not(caption) > * > * {
+    padding: 0.35rem 0.5rem;
+  }
 }

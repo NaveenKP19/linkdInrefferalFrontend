@@ -1,0 +1,49 @@
+.line-chart {
+  width: 100%;
+
+  &__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  &__grid {
+    stroke: var(--rl-border);
+    stroke-dasharray: 4 5;
+    stroke-width: 1;
+  }
+
+  &__line {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.5;
+  }
+
+  &__tick {
+    fill: var(--rl-text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    margin-top: 0.5rem;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--rl-text-muted);
+      font-size: 0.72rem;
+    }
+
+    i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+  }
+}

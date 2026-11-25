@@ -1,0 +1,18 @@
+<article class="stat-card" [ngClass]="'stat-card--' + tone()">
+  <div class="stat-card__top">
+    <span class="stat-card__icon"><i class="bi" [ngClass]="icon()"></i></span>
+    @if (changePercent() !== undefined) {
+      <span
+        class="stat-card__change"
+        [class.stat-card__change--down]="(changePercent() ?? 0) < 0"
+      >
+        <i class="bi" [class.bi-arrow-up-right]="(changePercent() ?? 0) >= 0" [class.bi-arrow-down-right]="(changePercent() ?? 0) < 0"></i>
+        {{ changeLabel() }}
+      </span>
+    }
+  </div>
+
+  <p class="stat-card__label">{{ label() }}</p>
+  <strong class="stat-card__value">{{ value() }}</strong>
+  <p class="stat-card__description">{{ description() }}</p>
+</article>

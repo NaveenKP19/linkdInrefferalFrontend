@@ -1,0 +1,11 @@
+<span
+  class="user-avatar"
+  [class.user-avatar--sm]="size() === 'sm'"
+  [class.user-avatar--lg]="size() === 'lg'"
+>
+  @if (imageUrl()) {
+    <img [src]="imageUrl()" [alt]="name()" />
+  } @else {
+    {{ initials() }}
+  }
+</span>

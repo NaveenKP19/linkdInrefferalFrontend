@@ -1,0 +1,43 @@
+@use '../../../../styles/tokens' as *;
+@use '../../../../styles/mixins' as *;
+
+.not-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+  background: var(--rl-background);
+
+  &__card {
+    width: 100%;
+    max-width: 460px;
+    padding: 2.5rem;
+    text-align: center;
+    @include card;
+  }
+
+  &__code {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    border-radius: 20px;
+    background: rgba($primary, 0.09);
+    color: var(--rl-primary);
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  h1 {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0 0 1.5rem;
+    color: var(--rl-text-muted);
+  }
+}

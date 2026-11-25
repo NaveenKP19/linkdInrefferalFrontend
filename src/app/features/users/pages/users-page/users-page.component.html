@@ -1,0 +1,181 @@
+<div class="rl-page">
+  <app-page-header
+    title="User Accounts"
+    description="Existing Spring Boot user management API, now protected by JWT authentication."
+    [breadcrumbs]="breadcrumbs"
+  />
+
+  <div class="container">
+    <h2>Backend API</h2>
+    <p class="api-url">
+      <strong>API URL:</strong>
+      https://linkdln-referral-backend.onrender.com/api/v1/users
+    </p>
+
+    <button type="button" (click)="loadUsers()">Get All Users</button>
+
+    @if (message) {
+      <p class="users-message users-message--success">{{ message }}</p>
+    }
+
+    @if (errorMessage) {
+      <p class="users-message users-message--error">{{ errorMessage }}</p>
+    }
+
+    <h2>
+      {{ editingId === null ? 'Create User Account' : 'Update User Account' }}
+    </h2>
+
+    <form (ngSubmit)="saveUser()">
+      <div>
+        <label for="firstName">First Name</label>
+        <input
+          id="firstName"
+          type="text"
+          name="firstName"
+          [(ngModel)]="form.firstName"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="lastName">Last Name</label>
+        <input
+          id="lastName"
+          type="text"
+          name="lastName"
+          [(ngModel)]="form.lastName"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="form.email"
+          required
+        />
+      </div>
+
+      @if (editingId === null) {
+        <div>
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            [(ngModel)]="form.password"
+            required
+          />
+        </div>
+      }
+
+      <div>
+        <label for="phoneNumber">Phone Number</label>
+        <input
+          id="phoneNumber"
+          type="text"
+          name="phoneNumber"
+          [(ngModel)]="form.phoneNumber"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="location">Location</label>
+        <input
+          id="location"
+          type="text"
+          name="location"
+          [(ngModel)]="form.location"
+          required
+        />
+      </div>
+
+      <div>
+        <label for="linkedinProfileUrl">LinkedIn Profile URL</label>
+        <input
+          id="linkedinProfileUrl"
+          type="url"
+          name="linkedinProfileUrl"
+          [(ngModel)]="form.linkedinProfileUrl"
+          required
+        />
+      </div>
+
+      <button type="submit">
+        {{ editingId === null ? 'Create User' : 'Update User' }}
+      </button>
+      <button type="button" (click)="resetForm()">Clear Form</button>
+    </form>
+
+    <h2>All User Accounts</h2>
+
+    @if (loading) {
+      <p class="users-message">Loading users...</p>
+    }
+
+    @if (!loading && users.length === 0 && !errorMessage) {
+      <p class="users-message">No user accounts found.</p>
+    }
+
+    @if (users.length > 0) {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Location</th>
+              <th>Active</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (user of users; track user.id) {
+              <tr>
+                <td>{{ user.id }}</td>
+                <td>{{ user.firstName }}</td>
+                <td>{{ user.lastName }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.phoneNumber }}</td>
+                <td>{{ user.location }}</td>
+                <td>{{ user.active ? 'Active' : 'Inactive' }}</td>
+                <td>
+                  <button type="button" (click)="viewUser(user.id)">View</button>
+                  <button type="button" (click)="editUser(user)">Edit</button>
+                  <button type="button" (click)="deleteUser(user.id)">Delete</button>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+
+    @if (selectedUser) {
+      <h2>User Account Details</h2>
+      <div class="detail-grid">
+        <p><strong>ID:</strong> {{ selectedUser.id }}</p>
+        <p><strong>First Name:</strong> {{ selectedUser.firstName }}</p>
+        <p><strong>Last Name:</strong> {{ selectedUser.lastName }}</p>
+        <p><strong>Email:</strong> {{ selectedUser.email }}</p>
+        <p><strong>Phone:</strong> {{ selectedUser.phoneNumber }}</p>
+        <p><strong>Location:</strong> {{ selectedUser.location }}</p>
+        <p><strong>LinkedIn:</strong> {{ selectedUser.linkedinProfileUrl }}</p>
+        <p><strong>Active:</strong> {{ selectedUser.active }}</p>
+        <p><strong>Created:</strong> {{ selectedUser.createdAt }}</p>
+        <p><strong>Updated:</strong> {{ selectedUser.updatedAt }}</p>
+      </div>
+      <button type="button" class="detail-close" (click)="closeDetails()">
+        Close Details
+      </button>
+    }
+  </div>
+</div>

@@ -1,0 +1,61 @@
+@use '../../../../styles/tokens' as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: var(--rl-background);
+
+  &__sidebar {
+    position: sticky;
+    top: 0;
+    flex: 0 0 auto;
+    height: 100vh;
+    transition: width 0.22s ease;
+  }
+
+  &--collapsed &__sidebar {
+    width: var(--rl-sidebar-collapsed-width);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__main {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+  }
+
+  &__drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    width: min(290px, 86vw);
+    height: 100vh;
+    background: var(--rl-surface);
+    box-shadow: 12px 0 32px rgba(15, 23, 42, 0.16);
+    transform: translateX(-102%);
+    transition: transform 0.22s ease;
+
+    &--open {
+      transform: translateX(0);
+    }
+  }
+}

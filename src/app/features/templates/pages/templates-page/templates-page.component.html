@@ -1,0 +1,139 @@
+<div class="rl-page templates-page">
+  <app-page-header
+    title="Message Templates"
+    description="Reuse professional messages while keeping every send personal."
+  >
+    <button class="btn btn-primary" type="button" (click)="openAddDialog()">
+      <i class="bi bi-plus-lg me-1"></i>
+      New template
+    </button>
+  </app-page-header>
+
+  <div class="alert alert-info templates-page__notice">
+    <i class="bi bi-shield-check me-2"></i>
+    <strong>Safe personalization.</strong> Previews use sample values. Always review a message manually
+    before sending it.
+  </div>
+
+  <section class="row g-3 mb-3" aria-label="Template statistics">
+    @for (stat of data.stats(); track stat.key) {
+      <div class="col-12 col-sm-6 col-xl-3">
+        <app-stat-card
+          [label]="stat.label"
+          [value]="stat.value"
+          [icon]="stat.icon"
+          [description]="stat.description"
+          [tone]="stat.tone"
+        />
+      </div>
+    }
+  </section>
+
+  <article class="rl-card table-card">
+    <header class="card-header-row templates-page__toolbar">
+      <div>
+        <h2 class="rl-section-title">Template library</h2>
+        <p class="rl-muted">Copy a preview, then personalize it for the person you are contacting.</p>
+      </div>
+      @if (hasActiveFilters()) {
+        <button class="btn btn-sm btn-outline-secondary" type="button" (click)="clearFilters()">
+          <i class="bi bi-x-circle me-1"></i>
+          Clear filters
+        </button>
+      }
+    </header>
+
+    <div class="templates-page__filters">
+      <app-search-filter
+        placeholder="Search title, subject, body..."
+        [filters]="filters"
+        (searchChange)="onSearchChange($event)"
+        (filterChange)="onFilterChange($event)"
+      />
+    </div>
+
+    <div class="templates-page__body">
+      @if (filteredTemplates().length === 0) {
+        <app-empty-state
+          icon="bi bi-chat-left-text"
+          title="No templates found"
+          message="Try a different search or create a new template."
+        />
+      } @else {
+        <section class="row g-3" aria-label="Message templates">
+          @for (template of filteredTemplates(); track template.id) {
+            <div class="col-12 col-lg-6">
+              <article class="template-card">
+                <header class="template-card__header">
+                  <div>
+                    <span class="template-card__category">{{ template.category }}</span>
+                    <h3>{{ template.title }}</h3>
+                  </div>
+                  <div class="d-flex align-items-center gap-1">
+                    <button
+                      type="button"
+                      class="btn btn-sm"
+                      [class.btn-warning]="template.isFavorite"
+                      [class.btn-light]="!template.isFavorite"
+                      [attr.aria-label]="template.isFavorite ? 'Remove favorite' : 'Add favorite'"
+                      (click)="toggleFavorite(template)"
+                    >
+                      <i class="bi" [class.bi-star-fill]="template.isFavorite" [class.bi-star]="!template.isFavorite"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-sm btn-light border"
+                      [matMenuTriggerFor]="templateMenu"
+                      [attr.aria-label]="'Actions for ' + template.title"
+                    >
+                      <i class="bi bi-three-dots"></i>
+                    </button>
+
+                    <mat-menu #templateMenu="matMenu">
+                      <button type="button" mat-menu-item (click)="openViewDialog(template)">
+                        <i class="bi bi-eye me-2"></i>
+                        Preview details
+                      </button>
+                      <button type="button" mat-menu-item (click)="openEditDialog(template)">
+                        <i class="bi bi-pencil me-2"></i>
+                        Edit template
+                      </button>
+                      <button type="button" mat-menu-item (click)="confirmDelete(template)">
+                        <i class="bi bi-trash me-2"></i>
+                        Remove template
+                      </button>
+                    </mat-menu>
+                  </div>
+                </header>
+
+                <h4 class="template-card__subject">{{ preview(template, 'subject') }}</h4>
+                <p class="template-card__body">{{ preview(template, 'body') }}</p>
+
+                @if (template.tags.length) {
+                  <div class="template-card__tags">
+                    @for (tag of template.tags; track tag) {
+                      <span>{{ tag }}</span>
+                    }
+                  </div>
+                }
+
+                <footer class="template-card__footer">
+                  <span>Updated {{ template.updatedAt | date: 'shortDate' }}</span>
+                  <div class="d-flex gap-2">
+                    <button class="btn btn-sm btn-outline-secondary" type="button" (click)="openViewDialog(template)">
+                      Preview
+                    </button>
+                    <button class="btn btn-sm btn-primary" type="button" (click)="copy(template)">
+                      <i class="bi" [class.bi-check2]="copiedId() === template.id" [class.bi-clipboard]="copiedId() !== template.id"></i>
+                      {{ copiedId() === template.id ? 'Copied' : 'Copy' }}
+                    </button>
+                  </div>
+                </footer>
+              </article>
+            </div>
+          }
+        </section>
+      }
+    </div>
+  </article>
+</div>

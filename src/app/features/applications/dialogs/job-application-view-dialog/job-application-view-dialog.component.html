@@ -1,0 +1,62 @@
+<div class="application-view">
+  <h2 mat-dialog-title>Application details</h2>
+
+  <mat-dialog-content>
+    <div class="application-view__intro">
+      <div>
+        <h3>{{ application.role }}</h3>
+        <p>{{ application.company }} · {{ application.location }}</p>
+      </div>
+      <app-status-badge [status]="application.status" />
+    </div>
+
+    <dl class="application-view__details">
+      <div>
+        <dt>Applied</dt>
+        <dd>{{ application.appliedDate | date: 'mediumDate' }}</dd>
+      </div>
+      <div>
+        <dt>Last updated</dt>
+        <dd>{{ application.lastUpdated | date: 'mediumDate' }}</dd>
+      </div>
+      <div>
+        <dt>Salary range</dt>
+        <dd>{{ application.salaryRange || 'Not specified' }}</dd>
+      </div>
+      <div>
+        <dt>Referral request</dt>
+        <dd>
+          @if (application.referralRequestId) {
+            #{{ application.referralRequestId }}
+          } @else {
+            <span class="rl-muted">Not linked</span>
+          }
+        </dd>
+      </div>
+      <div class="application-view__details-wide">
+        <dt>Job posting</dt>
+        <dd>
+          @if (application.postingUrl) {
+            <a [href]="application.postingUrl" target="_blank" rel="noopener noreferrer">
+              {{ application.postingUrl }}
+            </a>
+          } @else {
+            <span class="rl-muted">No posting URL</span>
+          }
+        </dd>
+      </div>
+      <div class="application-view__details-wide">
+        <dt>Tags</dt>
+        <dd>{{ application.tags.length ? application.tags.join(', ') : 'None' }}</dd>
+      </div>
+      <div class="application-view__details-wide">
+        <dt>Notes</dt>
+        <dd>{{ application.notes || 'No notes added.' }}</dd>
+      </div>
+    </dl>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="btn btn-primary" type="button" (click)="close()">Close</button>
+  </mat-dialog-actions>
+</div>

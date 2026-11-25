@@ -1,0 +1,80 @@
+<div class="opportunity-view">
+  <h2 mat-dialog-title>Opportunity details</h2>
+
+  <mat-dialog-content>
+    <div class="opportunity-view__intro">
+      <div>
+        <h3>{{ opportunity.role }}</h3>
+        <p>{{ opportunity.company }} · {{ opportunity.location }}</p>
+      </div>
+      <app-status-badge [status]="opportunity.status" />
+    </div>
+
+    <div class="opportunity-view__score">
+      <div class="d-flex justify-content-between">
+        <span>Match score</span>
+        <strong>{{ opportunity.matchScore }}%</strong>
+      </div>
+      <div class="progress" role="progressbar" [attr.aria-valuenow]="opportunity.matchScore" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar" [style.width.%]="opportunity.matchScore"></div>
+      </div>
+    </div>
+
+    <dl class="opportunity-view__details">
+      <div>
+        <dt>Employment type</dt>
+        <dd>{{ opportunity.employmentType }}</dd>
+      </div>
+      <div>
+        <dt>Work mode</dt>
+        <dd>{{ opportunity.workMode }}</dd>
+      </div>
+      <div>
+        <dt>Salary range</dt>
+        <dd>{{ opportunity.salaryRange || 'Not specified' }}</dd>
+      </div>
+      <div>
+        <dt>Contact</dt>
+        <dd>{{ opportunity.contactName || 'No contact yet' }}</dd>
+      </div>
+      <div>
+        <dt>Added</dt>
+        <dd>{{ opportunity.createdAt | date: 'mediumDate' }}</dd>
+      </div>
+      <div class="opportunity-view__details-wide">
+        <dt>Job posting</dt>
+        <dd>
+          @if (opportunity.postingUrl) {
+            <a [href]="opportunity.postingUrl" target="_blank" rel="noopener noreferrer">
+              {{ opportunity.postingUrl }}
+            </a>
+          } @else {
+            <span class="rl-muted">No posting URL</span>
+          }
+        </dd>
+      </div>
+      <div class="opportunity-view__details-wide">
+        <dt>Tags</dt>
+        <dd>
+          @if (opportunity.tags.length) {
+            <div class="d-flex flex-wrap gap-2">
+              @for (tag of opportunity.tags; track tag) {
+                <span class="opportunity-view__tag">{{ tag }}</span>
+              }
+            </div>
+          } @else {
+            <span class="rl-muted">No tags</span>
+          }
+        </dd>
+      </div>
+      <div class="opportunity-view__details-wide">
+        <dt>Notes</dt>
+        <dd>{{ opportunity.notes || 'No notes added.' }}</dd>
+      </div>
+    </dl>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="btn btn-primary" type="button" (click)="close()">Close</button>
+  </mat-dialog-actions>
+</div>

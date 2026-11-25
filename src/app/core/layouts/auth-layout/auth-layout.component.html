@@ -1,0 +1,30 @@
+<div class="auth-shell">
+  <aside class="auth-shell__brand">
+    <a class="auth-shell__logo" routerLink="/dashboard">
+      <span><i class="bi bi-link-45deg"></i></span>
+      <strong>ReferLink</strong>
+    </a>
+
+    <div class="auth-shell__pitch">
+      <h1>Your career, connected.</h1>
+      <p>
+        Organize your network, manage referral requests, and follow every opportunity
+        from one focused workspace.
+      </p>
+    </div>
+
+    <div class="auth-shell__points">
+      <div><i class="bi bi-people"></i><span>Professional network management</span></div>
+      <div><i class="bi bi-send"></i><span>Referral request tracking</span></div>
+      <div><i class="bi bi-clock-history"></i><span>Timely follow-up reminders</span></div>
+    </div>
+
+    <small class="auth-shell__footer">Built for thoughtful, relationship-led job searches.</small>
+  </aside>
+
+  <main class="auth-shell__content">
+    <div class="auth-shell__panel">
+      <router-outlet />
+    </div>
+  </main>
+</div>

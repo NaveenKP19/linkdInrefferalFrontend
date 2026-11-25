@@ -1,0 +1,21 @@
+.campaign-dialog {
+  width: min(680px, 92vw);
+
+  h2 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  mat-dialog-content {
+    padding-top: 0.75rem;
+  }
+
+  mat-form-field {
+    width: 100%;
+  }
+
+  mat-dialog-actions {
+    gap: 0.6rem;
+  }
+}

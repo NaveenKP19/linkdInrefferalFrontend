@@ -1,0 +1,22 @@
+<div class="rl-page">
+  <app-page-header
+    [title]="title"
+    [description]="description"
+    [breadcrumbs]="breadcrumbs"
+  />
+
+  <section class="rl-card placeholder-card">
+    <span class="placeholder-card__icon">
+      <i class="bi" [ngClass]="icon"></i>
+    </span>
+    <h2>{{ title }} workspace</h2>
+    <p>
+      The structure for this module is ready. Its screens and data connections will be
+      delivered in the corresponding implementation phase.
+    </p>
+    <a class="btn btn-outline-secondary" routerLink="/dashboard">
+      <i class="bi bi-arrow-left me-2"></i>
+      Back to dashboard
+    </a>
+  </section>
+</div>

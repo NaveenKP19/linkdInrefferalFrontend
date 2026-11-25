@@ -1,0 +1,162 @@
+<div class="rl-page campaigns-page">
+  <app-page-header
+    title="Outreach Campaigns"
+    description="Plan and measure personalized outreach without automated messaging."
+  >
+    <button class="btn btn-primary" type="button" (click)="openAddDialog()">
+      <i class="bi bi-plus-lg me-1"></i>
+      Plan campaign
+    </button>
+  </app-page-header>
+
+  <div class="alert alert-warning campaigns-page__notice">
+    <i class="bi bi-shield-check me-2"></i>
+    <strong>Manual outreach only.</strong> Use campaigns to plan and track. Review and send every
+    message yourself.
+  </div>
+
+  <section class="row g-3 mb-3" aria-label="Campaign statistics">
+    @for (stat of data.stats(); track stat.key) {
+      <div class="col-12 col-sm-6 col-xl-3">
+        <app-stat-card
+          [label]="stat.label"
+          [value]="stat.key === 'response-rate' ? stat.value + '%' : stat.value"
+          [icon]="stat.icon"
+          [description]="stat.description"
+          [tone]="stat.tone"
+        />
+      </div>
+    }
+  </section>
+
+  <article class="rl-card table-card">
+    <header class="card-header-row campaigns-page__toolbar">
+      <div>
+        <h2 class="rl-section-title">Campaign planner</h2>
+        <p class="rl-muted">See who to contact, what to say, and how conversations progress.</p>
+      </div>
+      @if (hasActiveFilters()) {
+        <button class="btn btn-sm btn-outline-secondary" type="button" (click)="clearFilters()">
+          <i class="bi bi-x-circle me-1"></i>
+          Clear filters
+        </button>
+      }
+    </header>
+
+    <div class="campaigns-page__filters">
+      <app-search-filter
+        placeholder="Search campaign, audience, tag..."
+        [filters]="filters"
+        (searchChange)="onSearchChange($event)"
+        (filterChange)="onFilterChange($event)"
+      />
+    </div>
+
+    @if (filteredCampaigns().length === 0) {
+      <app-empty-state
+        icon="bi bi-megaphone"
+        title="No campaigns found"
+        message="Try a different search or plan a new campaign."
+      />
+    } @else {
+      <div class="table-responsive">
+        <table mat-table matSort [dataSource]="dataSource" class="w-100 campaigns-table">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Campaign</th>
+            <td mat-cell *matCellDef="let campaign">
+              <div class="campaigns-table__name">
+                <strong>{{ campaign.name }}</strong>
+                <span>{{ campaign.description }}</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="channel">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Channel</th>
+            <td mat-cell *matCellDef="let campaign">{{ campaign.channel }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="audience">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Audience</th>
+            <td mat-cell *matCellDef="let campaign">{{ campaign.audience }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+            <td mat-cell *matCellDef="let campaign">
+              <app-status-badge [status]="campaign.status" />
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="responses">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Responses</th>
+            <td mat-cell *matCellDef="let campaign">
+              <div class="campaigns-table__responses">
+                <span>{{ campaign.responseCount }} / {{ campaign.sentCount }}</span>
+                <span class="text-nowrap">{{ responseRate(campaign) }}%</span>
+              </div>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="scheduledDate">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Scheduled</th>
+            <td mat-cell *matCellDef="let campaign" class="text-nowrap">
+              @if (campaign.scheduledDate) {
+                {{ campaign.scheduledDate | date: 'shortDate' }}
+              } @else {
+                <span class="rl-muted">—</span>
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="text-end">Actions</th>
+            <td mat-cell *matCellDef="let campaign" class="text-end">
+              <button
+                type="button"
+                class="btn btn-sm btn-light border"
+                [matMenuTriggerFor]="campaignMenu"
+                [attr.aria-label]="'Actions for ' + campaign.name"
+              >
+                <i class="bi bi-three-dots"></i>
+              </button>
+
+              <mat-menu #campaignMenu="matMenu">
+                <button type="button" mat-menu-item (click)="openViewDialog(campaign)">
+                  <i class="bi bi-eye me-2"></i>
+                  View details
+                </button>
+                <button type="button" mat-menu-item (click)="openEditDialog(campaign)">
+                  <i class="bi bi-pencil me-2"></i>
+                  Edit campaign
+                </button>
+                <button type="button" mat-menu-item (click)="markStatus(campaign, 'Active')">
+                  <i class="bi bi-lightning me-2"></i>
+                  Mark active
+                </button>
+                <button type="button" mat-menu-item (click)="markStatus(campaign, 'Completed')">
+                  <i class="bi bi-check2-circle me-2"></i>
+                  Mark completed
+                </button>
+                <button type="button" mat-menu-item (click)="confirmDelete(campaign)">
+                  <i class="bi bi-trash me-2"></i>
+                  Remove campaign
+                </button>
+              </mat-menu>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+
+      <mat-paginator
+        [pageSize]="8"
+        [pageSizeOptions]="[8, 15, 25]"
+        showFirstLastButtons
+        aria-label="Select campaigns page"
+      />
+    }
+  </article>
+</div>

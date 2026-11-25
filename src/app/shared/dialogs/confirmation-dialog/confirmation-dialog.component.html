@@ -1,0 +1,21 @@
+<div class="confirmation-dialog">
+  <span class="confirmation-dialog__icon" [class.confirmation-dialog__icon--danger]="data.danger">
+    <i class="bi" [class.bi-trash]="data.danger" [class.bi-question-circle]="!data.danger"></i>
+  </span>
+  <h2 mat-dialog-title>{{ data.title }}</h2>
+  <mat-dialog-content>
+    <p>{{ data.message }}</p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button class="btn btn-outline-secondary" type="button" (click)="cancel()">Cancel</button>
+    <button
+      class="btn"
+      [class.btn-danger]="data.danger"
+      [class.btn-primary]="!data.danger"
+      type="button"
+      (click)="confirm()"
+    >
+      {{ data.confirmLabel ?? 'Confirm' }}
+    </button>
+  </mat-dialog-actions>
+</div>

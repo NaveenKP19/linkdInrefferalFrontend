@@ -1,0 +1,46 @@
+.analytics-page {
+  &__sample,
+  &__range {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  &__sample {
+    padding: 0.35rem 0.7rem;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.09);
+    color: #92400e;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  &__range {
+    min-width: 160px;
+  }
+
+  &__funnel-row {
+    padding: 0.75rem 0;
+    font-size: 0.82rem;
+
+    span {
+      color: var(--rl-text-muted);
+    }
+  }
+
+  &__funnel-track {
+    height: 10px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--rl-background);
+  }
+
+  &__funnel-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--rl-primary), #818cf8);
+    transition: width 0.25s ease;
+  }
+}

@@ -1,0 +1,53 @@
+$primary: #4f46e5;
+$primary-hover: #4338ca;
+$secondary: #64748b;
+$background: #f8fafc;
+$surface: #ffffff;
+$text: #1e293b;
+$text-muted: #64748b;
+$border: #e2e8f0;
+$success: #16a34a;
+$warning: #f59e0b;
+$danger: #dc2626;
+$info: #0ea5e9;
+$sidebar-width: 256px;
+$sidebar-collapsed-width: 76px;
+$header-height: 68px;
+$radius: 12px;
+$radius-sm: 8px;
+$shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.05);
+
+:root {
+  --rl-primary: #{$primary};
+  --rl-primary-hover: #{$primary-hover};
+  --rl-secondary: #{$secondary};
+  --rl-background: #{$background};
+  --rl-surface: #{$surface};
+  --rl-text: #{$text};
+  --rl-text-muted: #{$text-muted};
+  --rl-border: #{$border};
+  --rl-success: #{$success};
+  --rl-warning: #{$warning};
+  --rl-danger: #{$danger};
+  --rl-info: #{$info};
+  --rl-sidebar-width: #{$sidebar-width};
+  --rl-sidebar-collapsed-width: #{$sidebar-collapsed-width};
+  --rl-header-height: #{$header-height};
+  --rl-radius: #{$radius};
+  --rl-radius-sm: #{$radius-sm};
+  --rl-shadow: #{$shadow};
+}
+
+:root.rl-theme-dark {
+  color-scheme: dark;
+  --rl-background: #0f172a;
+  --rl-surface: #172033;
+  --rl-text: #e2e8f0;
+  --rl-text-muted: #94a3b8;
+  --rl-border: #334155;
+  --rl-success: #4ade80;
+  --rl-warning: #fbbf24;
+  --rl-danger: #f87171;
+  --rl-info: #38bdf8;
+  --rl-shadow: 0 1px 2px rgba(2, 6, 23, 0.4), 0 8px 24px rgba(2, 6, 23, 0.35);
+}

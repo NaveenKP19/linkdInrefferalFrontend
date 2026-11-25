@@ -1,0 +1,84 @@
+<div class="auth-form">
+  <div class="auth-form__brand"><i class="bi bi-link-45deg"></i> ReferLink</div>
+  <h1 class="auth-form__title">Welcome back</h1>
+  <p class="auth-form__subtitle">
+    Sign in to continue managing your referral journey.
+  </p>
+
+  <div class="auth-form__notice">
+    <i class="bi bi-shield-lock"></i>
+    <span>
+      Sign in with your ReferLink account to access the workspace. Your session is kept
+      securely on this device.
+    </span>
+  </div>
+
+  <form class="auth-form__form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="mb-3">
+      <label class="auth-form__label" for="login-email">Email address</label>
+      <input
+        id="login-email"
+        class="form-control auth-form__control"
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        formControlName="email"
+        [class.is-invalid]="hasError('email', 'required') || hasError('email', 'email')"
+      />
+      @if (hasError('email', 'required')) {
+        <div class="auth-form__feedback">Email address is required.</div>
+      } @else if (hasError('email', 'email')) {
+        <div class="auth-form__feedback">Enter a valid email address.</div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label class="auth-form__label" for="login-password">Password</label>
+      <div class="input-group">
+        <input
+          id="login-password"
+          class="form-control auth-form__control"
+          [type]="passwordVisible() ? 'text' : 'password'"
+          autocomplete="current-password"
+          placeholder="At least 8 characters"
+          formControlName="password"
+          [class.is-invalid]="hasError('password', 'required') || hasError('password', 'minlength')"
+        />
+        <button
+          class="btn btn-outline-secondary auth-form__toggle"
+          type="button"
+          [attr.aria-label]="passwordVisible() ? 'Hide password' : 'Show password'"
+          (click)="togglePassword()"
+        >
+          <i class="bi" [class.bi-eye]="!passwordVisible()" [class.bi-eye-slash]="passwordVisible()"></i>
+        </button>
+      </div>
+      @if (hasError('password', 'required')) {
+        <div class="auth-form__feedback">Password is required.</div>
+      } @else if (hasError('password', 'minlength')) {
+        <div class="auth-form__feedback">Password must be at least 8 characters.</div>
+      }
+    </div>
+
+    <div class="auth-form__row">
+      <label class="auth-form__check">
+        <input class="form-check-input" type="checkbox" formControlName="rememberMe" />
+        Remember me
+      </label>
+      <a class="auth-form__link" routerLink="/forgot-password">Forgot password?</a>
+    </div>
+
+    @if (errorMessage()) {
+      <div class="auth-form__error">{{ errorMessage() }}</div>
+    }
+
+    <button class="btn btn-primary auth-form__submit" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Signing in...' : 'Login' }}
+    </button>
+
+  </form>
+
+  <p class="auth-form__footer">
+    New to ReferLink? <a class="auth-form__link" routerLink="/register">Create account</a>
+  </p>
+</div>

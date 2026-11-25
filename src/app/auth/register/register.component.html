@@ -1,0 +1,155 @@
+<div class="auth-form">
+  <div class="auth-form__brand"><i class="bi bi-person-plus"></i> ReferLink</div>
+  <h1 class="auth-form__title">Create your account</h1>
+  <p class="auth-form__subtitle">
+    Start organizing your network, referrals, and follow-ups.
+  </p>
+
+  <div class="auth-form__notice">
+    <i class="bi bi-shield-lock"></i>
+    <span>
+      Create an account with your password. You will be signed in automatically when your
+      account is ready.
+    </span>
+  </div>
+
+  <form class="auth-form__form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="auth-form__label" for="register-first-name">First name</label>
+        <input
+          id="register-first-name"
+          class="form-control auth-form__control"
+          type="text"
+          autocomplete="given-name"
+          placeholder="Jane"
+          formControlName="firstName"
+          [class.is-invalid]="hasError('firstName', 'required') || hasError('firstName', 'maxlength')"
+        />
+        @if (hasError('firstName', 'required')) {
+          <div class="auth-form__feedback">First name is required.</div>
+        } @else if (hasError('firstName', 'maxlength')) {
+          <div class="auth-form__feedback">Use 50 characters or fewer.</div>
+        }
+      </div>
+
+      <div class="col-md-6">
+        <label class="auth-form__label" for="register-last-name">Last name</label>
+        <input
+          id="register-last-name"
+          class="form-control auth-form__control"
+          type="text"
+          autocomplete="family-name"
+          placeholder="Doe"
+          formControlName="lastName"
+          [class.is-invalid]="hasError('lastName', 'required') || hasError('lastName', 'maxlength')"
+        />
+        @if (hasError('lastName', 'required')) {
+          <div class="auth-form__feedback">Last name is required.</div>
+        } @else if (hasError('lastName', 'maxlength')) {
+          <div class="auth-form__feedback">Use 50 characters or fewer.</div>
+        }
+      </div>
+    </div>
+
+    <div class="mt-3">
+      <label class="auth-form__label" for="register-email">Email address</label>
+      <input
+        id="register-email"
+        class="form-control auth-form__control"
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        formControlName="email"
+        [class.is-invalid]="hasError('email', 'required') || hasError('email', 'email')"
+      />
+      @if (hasError('email', 'required')) {
+        <div class="auth-form__feedback">Email address is required.</div>
+      } @else if (hasError('email', 'email')) {
+        <div class="auth-form__feedback">Enter a valid email address.</div>
+      }
+    </div>
+
+    <div class="mt-3">
+      <label class="auth-form__label" for="register-phone">Phone number</label>
+      <input
+        id="register-phone"
+        class="form-control auth-form__control"
+        type="tel"
+        autocomplete="tel"
+        placeholder="+1 555 000 1234"
+        formControlName="phoneNumber"
+        [class.is-invalid]="hasError('phoneNumber', 'required') || hasError('phoneNumber', 'pattern')"
+      />
+      @if (hasError('phoneNumber', 'required')) {
+        <div class="auth-form__feedback">Phone number is required.</div>
+      } @else if (hasError('phoneNumber', 'pattern')) {
+        <div class="auth-form__feedback">Enter a valid phone number.</div>
+      }
+    </div>
+
+    <div class="row g-3 mt-1">
+      <div class="col-md-6">
+        <label class="auth-form__label" for="register-password">Password</label>
+        <input
+          id="register-password"
+          class="form-control auth-form__control"
+          [type]="passwordVisible() ? 'text' : 'password'"
+          autocomplete="new-password"
+          placeholder="At least 8 characters"
+          formControlName="password"
+          [class.is-invalid]="hasError('password', 'required') || hasError('password', 'minlength')"
+        />
+        @if (hasError('password', 'required')) {
+          <div class="auth-form__feedback">Password is required.</div>
+        } @else if (hasError('password', 'minlength')) {
+          <div class="auth-form__feedback">Use at least 8 characters.</div>
+        }
+      </div>
+
+      <div class="col-md-6">
+        <label class="auth-form__label" for="register-confirm">Confirm password</label>
+        <input
+          id="register-confirm"
+          class="form-control auth-form__control"
+          [type]="passwordVisible() ? 'text' : 'password'"
+          autocomplete="new-password"
+          placeholder="Repeat password"
+          formControlName="confirmPassword"
+          [class.is-invalid]="hasError('confirmPassword', 'required') || passwordMismatch"
+        />
+        @if (hasError('confirmPassword', 'required')) {
+          <div class="auth-form__feedback">Please confirm your password.</div>
+        } @else if (passwordMismatch) {
+          <div class="auth-form__feedback">Passwords do not match.</div>
+        }
+      </div>
+    </div>
+
+    <label class="auth-form__check mt-3">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        [checked]="passwordVisible()"
+        (change)="togglePassword()"
+      />
+      Show passwords
+    </label>
+
+    @if (successMessage()) {
+      <div class="auth-form__success">{{ successMessage() }}</div>
+    }
+
+    @if (errorMessage()) {
+      <div class="auth-form__error">{{ errorMessage() }}</div>
+    }
+
+    <button class="btn btn-primary auth-form__submit mt-4" type="submit" [disabled]="submitting()">
+      {{ submitting() ? 'Creating account...' : 'Create account' }}
+    </button>
+  </form>
+
+  <p class="auth-form__footer">
+    Already have an account? <a class="auth-form__link" routerLink="/login">Sign in</a>
+  </p>
+</div>

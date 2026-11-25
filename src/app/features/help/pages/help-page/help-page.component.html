@@ -1,0 +1,88 @@
+<div class="rl-page help-page">
+  <app-page-header
+    title="Help & Support"
+    description="Practical answers for using your ReferLink workspace."
+  >
+    <span class="help-page__notice">
+      <i class="bi bi-journal-text"></i>
+      No external support desk is configured
+    </span>
+  </app-page-header>
+
+  <section class="row g-3 mb-3" aria-label="Help shortcuts">
+    <div class="col-12 col-md-6 col-xl-3">
+      <a class="rl-card help-page__shortcut" routerLink="/referrals">
+        <i class="bi bi-send"></i>
+        <strong>Create a referral</strong>
+        <span>Start with a connection or opportunity.</span>
+      </a>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+      <a class="rl-card help-page__shortcut" routerLink="/templates">
+        <i class="bi bi-file-earmark-text"></i>
+        <strong>Prepare a message</strong>
+        <span>Preview and copy safe personalized text.</span>
+      </a>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+      <a class="rl-card help-page__shortcut" routerLink="/follow-ups">
+        <i class="bi bi-alarm"></i>
+        <strong>Manage follow-ups</strong>
+        <span>Keep every referral conversation moving.</span>
+      </a>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+      <a class="rl-card help-page__shortcut" routerLink="/settings">
+        <i class="bi bi-gear"></i>
+        <strong>Adjust settings</strong>
+        <span>Change theme and browser-only preferences.</span>
+      </a>
+    </div>
+  </section>
+
+  <article class="rl-card help-page__card">
+    <header class="card-header-row">
+      <div>
+        <h2 class="rl-section-title">Frequently asked questions</h2>
+        <p class="rl-muted">Search by topic, question, or keyword.</p>
+      </div>
+      @if (search()) {
+        <button class="btn btn-sm btn-outline-secondary" type="button" (click)="clearSearch()">
+          Clear search
+        </button>
+      }
+    </header>
+
+    <div class="help-page__search">
+      <i class="bi bi-search"></i>
+      <input
+        class="form-control"
+        type="search"
+        placeholder="Search help topics..."
+        [value]="search()"
+        (input)="onSearch($event)"
+      />
+    </div>
+
+    @if (filteredFaqs().length === 0) {
+      <app-empty-state
+        icon="bi bi-search"
+        title="No matching answers"
+        message="Try a different keyword or clear the search to see all guidance."
+      />
+    } @else {
+      <div class="help-page__faqs">
+        @for (faq of filteredFaqs(); track faq.question) {
+          <details class="help-page__faq">
+            <summary>
+              <span class="badge text-bg-light">{{ faq.category }}</span>
+              <strong>{{ faq.question }}</strong>
+              <i class="bi bi-chevron-down ms-auto"></i>
+            </summary>
+            <p>{{ faq.answer }}</p>
+          </details>
+        }
+      </div>
+    }
+  </article>
+</div>

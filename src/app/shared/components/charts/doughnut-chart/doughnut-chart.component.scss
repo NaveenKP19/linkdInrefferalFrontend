@@ -1,0 +1,88 @@
+.doughnut-chart {
+  width: 100%;
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+
+    @media (min-width: 480px) {
+      flex-direction: row;
+      justify-content: center;
+    }
+  }
+
+  &__graphic {
+    flex: 0 0 auto;
+    width: 180px;
+
+    svg {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &__track,
+  &__arc {
+    fill: none;
+    stroke-width: 18;
+  }
+
+  &__track {
+    stroke: var(--rl-border);
+  }
+
+  &__arc {
+    transform: rotate(-90deg);
+    transform-origin: 90px 90px;
+    transition: stroke-dasharray 0.25s ease;
+  }
+
+  &__total {
+    fill: var(--rl-text);
+    font-family: 'Inter', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+  }
+
+  &__caption {
+    fill: var(--rl-text-muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+  }
+
+  &__legend {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-width: 160px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+    }
+
+    strong {
+      margin-left: auto;
+      color: var(--rl-text);
+      font-weight: 700;
+    }
+  }
+
+  &__swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+  }
+
+  &__label {
+    color: var(--rl-text-muted);
+  }
+}

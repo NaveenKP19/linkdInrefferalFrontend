@@ -1,0 +1,40 @@
+<div class="doughnut-chart">
+  @if (total() === 0) {
+    <app-empty-state
+      icon="bi bi-pie-chart"
+      title="No distribution yet"
+      message="Create referral requests to see their status breakdown."
+    />
+  } @else {
+    <div class="doughnut-chart__body">
+      <div class="doughnut-chart__graphic">
+        <svg viewBox="0 0 180 180" role="img" aria-label="Referral status distribution">
+          <circle class="doughnut-chart__track" cx="90" cy="90" [attr.r]="radius" />
+          @for (arc of arcs(); track arc.label) {
+            <circle
+              class="doughnut-chart__arc"
+              cx="90"
+              cy="90"
+              [attr.r]="radius"
+              [attr.stroke]="arc.color"
+              [attr.stroke-dasharray]="arc.dash + ' ' + arc.gap"
+              [attr.stroke-dashoffset]="arc.offset"
+            />
+          }
+          <text class="doughnut-chart__total" x="90" y="86" text-anchor="middle">{{ total() }}</text>
+          <text class="doughnut-chart__caption" x="90" y="104" text-anchor="middle">Requests</text>
+        </svg>
+      </div>
+
+      <ul class="doughnut-chart__legend">
+        @for (arc of arcs(); track arc.label) {
+          <li>
+            <span class="doughnut-chart__swatch" [style.background-color]="arc.color"></span>
+            <span class="doughnut-chart__label">{{ arc.label }}</span>
+            <strong>{{ arc.percent }}%</strong>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</div>

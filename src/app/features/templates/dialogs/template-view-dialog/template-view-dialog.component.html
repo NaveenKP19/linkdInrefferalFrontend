@@ -1,0 +1,42 @@
+<div class="template-view">
+  <h2 mat-dialog-title>Template preview</h2>
+
+  <mat-dialog-content>
+    <div class="template-view__intro">
+      <div>
+        <h3>{{ template.title }}</h3>
+        <p>{{ template.category }} · Updated {{ template.updatedAt | date: 'mediumDate' }}</p>
+      </div>
+      @if (template.isFavorite) {
+        <span class="template-view__favorite"><i class="bi bi-star-fill"></i> Favorite</span>
+      }
+    </div>
+
+    <div class="alert alert-info py-2 small">
+      <i class="bi bi-shield-check me-1"></i>
+      Preview uses sample values. Review every message manually before sending.
+    </div>
+
+    <section class="template-view__preview">
+      <h4>{{ renderedSubject }}</h4>
+      <pre>{{ renderedBody }}</pre>
+    </section>
+
+    @if (template.variables.length) {
+      <div class="template-view__variables">
+        <strong>Variables:</strong>
+        @for (variable of template.variables; track variable) {
+          <code>{{ '{{' + variable + '}}' }}</code>
+        }
+      </div>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="btn btn-outline-secondary" type="button" (click)="close()">Close</button>
+    <button class="btn btn-primary" type="button" (click)="copyPreview()">
+      <i class="bi" [ngClass]="copied() ? 'bi-check2' : 'bi-clipboard'"></i>
+      {{ copied() ? 'Copied' : 'Copy preview' }}
+    </button>
+  </mat-dialog-actions>
+</div>

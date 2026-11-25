@@ -1,0 +1,54 @@
+<div class="referral-view">
+  <h2 mat-dialog-title>Referral request</h2>
+
+  <mat-dialog-content>
+    <div class="referral-view__intro">
+      <div>
+        <h3>{{ request.contactName }}</h3>
+        <p>{{ request.position }} · {{ request.company }}</p>
+      </div>
+      <app-status-badge [status]="request.status" />
+    </div>
+
+    <dl class="referral-view__details">
+      <div>
+        <dt>Requested</dt>
+        <dd>{{ request.requestDate | date: 'mediumDate' }}</dd>
+      </div>
+      <div>
+        <dt>Last updated</dt>
+        <dd>{{ request.lastUpdated | date: 'mediumDate' }}</dd>
+      </div>
+      <div>
+        <dt>Follow-up</dt>
+        <dd>
+          @if (request.followUpDate) {
+            {{ request.followUpDate | date: 'mediumDate' }}
+          } @else {
+            <span class="rl-muted">Not scheduled</span>
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Tags</dt>
+        <dd>{{ request.tags.length ? request.tags.join(', ') : 'None' }}</dd>
+      </div>
+    </dl>
+
+    <section class="referral-view__section">
+      <h4>Message</h4>
+      <p>{{ request.message }}</p>
+    </section>
+
+    @if (request.notes) {
+      <section class="referral-view__section">
+        <h4>Notes</h4>
+        <p>{{ request.notes }}</p>
+      </section>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="btn btn-primary" type="button" (click)="close()">Close</button>
+  </mat-dialog-actions>
+</div>

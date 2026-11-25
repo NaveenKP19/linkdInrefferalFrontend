@@ -1,0 +1,134 @@
+<div class="rl-page analytics-page">
+  <app-page-header
+    title="Analytics"
+    description="A clear view of your referral pipeline."
+  >
+    <label class="analytics-page__range">
+      <span class="visually-hidden">Activity time range</span>
+      <select
+        class="form-select form-select-sm"
+        [value]="selectedRange()"
+        (change)="onRangeChange($event)"
+      >
+        @for (option of ranges; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+  </app-page-header>
+
+  @if (data.loading()) {
+    <div class="rl-card">
+      <app-loading-spinner label="Loading analytics..." />
+    </div>
+  } @else if (data.errorMessage()) {
+    <div class="rl-card">
+      <app-empty-state
+        icon="bi bi-exclamation-triangle"
+        title="Unable to load analytics"
+        [message]="data.errorMessage()"
+      />
+    </div>
+  } @else {
+  <section class="row g-3 mb-3" aria-label="Analytics statistics">
+    @for (stat of stats(); track stat.key) {
+      <div class="col-12 col-sm-6 col-xl-2">
+        <app-stat-card
+          [label]="stat.label"
+          [value]="stat.value"
+          [icon]="stat.icon"
+          [description]="stat.description"
+          [tone]="stat.tone"
+        />
+      </div>
+    }
+  </section>
+
+  <section class="row g-3 mb-3" aria-label="Activity analytics">
+    <div class="col-12 col-xl-8">
+      <article class="rl-card chart-card">
+        <header class="card-header-row">
+          <div>
+            <h2 class="rl-section-title">Referral activity</h2>
+            <p class="rl-muted">Requests, responses, and successful referrals over time.</p>
+          </div>
+        </header>
+        <app-line-chart [points]="data.filteredActivity()" />
+      </article>
+    </div>
+
+    <div class="col-12 col-xl-4">
+      <article class="rl-card chart-card">
+        <header class="card-header-row">
+          <div>
+            <h2 class="rl-section-title">Request outcomes</h2>
+            <p class="rl-muted">Distribution of current request statuses.</p>
+          </div>
+        </header>
+        <app-doughnut-chart [segments]="data.distribution()" />
+      </article>
+    </div>
+  </section>
+
+  <section class="row g-3" aria-label="Pipeline analytics">
+    <div class="col-12 col-xl-6">
+      <article class="rl-card table-card">
+        <header class="card-header-row">
+          <div>
+            <h2 class="rl-section-title">Referral funnel</h2>
+            <p class="rl-muted">Where your saved pipeline stands today.</p>
+          </div>
+        </header>
+
+        <div class="analytics-page__funnel p-3 pt-1">
+          @for (stage of funnel(); track stage.label) {
+            <div class="analytics-page__funnel-row">
+              <div class="d-flex justify-content-between">
+                <span>{{ stage.label }}</span>
+                <strong>{{ stage.value }}</strong>
+              </div>
+              <div class="analytics-page__funnel-track">
+                <div class="analytics-page__funnel-fill" [style.width.%]="stage.width"></div>
+              </div>
+            </div>
+          }
+        </div>
+      </article>
+    </div>
+
+    <div class="col-12 col-xl-6">
+      <article class="rl-card table-card">
+        <header class="card-header-row">
+          <div>
+            <h2 class="rl-section-title">Top companies</h2>
+            <p class="rl-muted">Where your network and applications overlap.</p>
+          </div>
+        </header>
+
+        <div class="table-responsive">
+          <table class="table align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Opportunities</th>
+                <th>Requests</th>
+                <th>Applications</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (insight of companyInsights(); track insight.company) {
+                <tr>
+                  <td class="fw-semibold">{{ insight.company }}</td>
+                  <td>{{ insight.opportunities }}</td>
+                  <td>{{ insight.requests }}</td>
+                  <td>{{ insight.applications }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+  }
+</div>

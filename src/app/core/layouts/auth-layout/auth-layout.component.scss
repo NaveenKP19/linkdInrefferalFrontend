@@ -1,0 +1,125 @@
+@use '../../../../styles/tokens' as *;
+@use '../../../../styles/mixins' as *;
+
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.auth-shell {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 100vh;
+  background: var(--rl-background);
+
+  @media (min-width: 992px) {
+    grid-template-columns: minmax(360px, 44%) 1fr;
+  }
+
+  &__brand {
+    display: none;
+    flex-direction: column;
+    padding: clamp(2rem, 4vw, 4rem);
+    background: #11193a;
+    color: #ffffff;
+
+    @media (min-width: 992px) {
+      display: flex;
+    }
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #ffffff;
+    text-decoration: none;
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--rl-primary);
+      font-size: 1.25rem;
+    }
+
+    strong {
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+  }
+
+  &__pitch {
+    margin-top: auto;
+
+    h1 {
+      max-width: 420px;
+      margin: 0 0 1rem;
+      color: #ffffff;
+      font-size: clamp(2rem, 3.4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    p {
+      max-width: 440px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+  }
+
+  &__points {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 2.5rem 0 auto;
+
+    div {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 0.85rem;
+    }
+
+    i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+  }
+
+  &__footer {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 0.72rem;
+  }
+
+  &__content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+
+    @media (min-width: 768px) {
+      padding: 3rem;
+    }
+  }
+
+  &__panel {
+    width: 100%;
+    max-width: 460px;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    @include card;
+  }
+}

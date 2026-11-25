@@ -1,0 +1,108 @@
+.templates-page {
+  &__notice {
+    margin-bottom: 1rem;
+    font-size: 0.82rem;
+  }
+
+  &__toolbar {
+    align-items: center;
+  }
+
+  &__filters {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--rl-border);
+  }
+
+  &__body {
+    padding: 1.25rem;
+  }
+}
+
+.template-card {
+  height: 100%;
+  padding: 1.1rem;
+  border: 1px solid var(--rl-border);
+  border-radius: var(--rl-radius);
+  background: var(--rl-surface);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: rgba(79, 70, 229, 0.35);
+    box-shadow: var(--rl-shadow);
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    h3 {
+      margin: 0.25rem 0 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+  }
+
+  &__category {
+    display: inline-flex;
+    padding: 0.15rem 0.45rem;
+    border-radius: 999px;
+    background: rgba(79, 70, 229, 0.08);
+    color: var(--rl-primary);
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  &__subject {
+    margin: 1rem 0 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  &__body {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0;
+    color: var(--rl-text-muted);
+    font-size: 0.8rem;
+    line-height: 1.65;
+    white-space: pre-line;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.85rem;
+
+    span {
+      padding: 0.15rem 0.45rem;
+      border-radius: 6px;
+      background: var(--rl-background);
+      color: var(--rl-secondary);
+      font-size: 0.66rem;
+      font-weight: 600;
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rl-border);
+
+    span {
+      color: var(--rl-text-muted);
+      font-size: 0.7rem;
+    }
+  }
+}

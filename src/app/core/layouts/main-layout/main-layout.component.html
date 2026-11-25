@@ -1,0 +1,39 @@
+<div class="app-shell" [class.app-shell--collapsed]="layout.sidebarCollapsed()">
+  <aside class="app-shell__sidebar d-none d-lg-block">
+    <app-sidebar
+      [collapsed]="layout.sidebarCollapsed()"
+      (logout)="logout()"
+    />
+  </aside>
+
+  @if (layout.mobileDrawerOpen()) {
+    <div
+      class="app-shell__backdrop d-lg-none"
+      aria-hidden="true"
+      (click)="layout.closeMobileDrawer()"
+    ></div>
+  }
+
+  <aside
+    class="app-shell__drawer d-lg-none"
+    [class.app-shell__drawer--open]="layout.mobileDrawerOpen()"
+  >
+    <app-sidebar
+      [mobile]="true"
+      (navigate)="layout.closeMobileDrawer()"
+      (logout)="logout()"
+    />
+  </aside>
+
+  <div class="app-shell__body">
+    <app-header
+      (toggleSidebar)="layout.toggleSidebar()"
+      (openMobileMenu)="layout.openMobileDrawer()"
+      (logout)="logout()"
+    />
+
+    <main class="app-shell__main">
+      <router-outlet />
+    </main>
+  </div>
+</div>

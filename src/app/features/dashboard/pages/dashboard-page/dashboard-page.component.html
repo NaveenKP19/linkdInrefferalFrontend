@@ -1,0 +1,174 @@
+<div class="rl-page dashboard-page">
+  <app-page-header
+    title="Welcome back!"
+    description="Here's an overview of your referral journey."
+  >
+    <label class="dashboard-page__range">
+      <span class="visually-hidden">Activity time range</span>
+      <select class="form-select form-select-sm" [value]="data.range()" (change)="onRangeChange($event)">
+        @for (option of ranges; track option.value) {
+          <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </label>
+  </app-page-header>
+
+  @if (data.loading()) {
+    <div class="rl-card dashboard-page__state">
+      <app-loading-spinner label="Loading your dashboard..." />
+    </div>
+  } @else if (data.errorMessage()) {
+    <div class="rl-card dashboard-page__state">
+      <app-empty-state
+        icon="bi bi-exclamation-triangle"
+        title="Unable to load dashboard"
+        [message]="data.errorMessage()"
+      />
+    </div>
+  } @else {
+    <section class="row g-3" aria-label="Dashboard statistics">
+      @for (stat of data.stats(); track stat.key) {
+        <div class="col-12 col-sm-6 col-xl-3">
+          <app-stat-card
+            [label]="stat.label"
+            [value]="stat.key === 'response-rate' ? stat.value + '%' : stat.value"
+            [icon]="stat.icon"
+            [description]="stat.description"
+            [tone]="stat.tone"
+          />
+        </div>
+      }
+    </section>
+
+    <section class="row g-3 mt-1" aria-label="Referral charts">
+      <div class="col-12 col-xl-8">
+        <article class="rl-card chart-card">
+          <header class="card-header-row">
+            <div>
+              <h2 class="rl-section-title">Referral activity</h2>
+              <p class="rl-muted">Requests sent, responses received, and successful referrals.</p>
+            </div>
+          </header>
+          <app-line-chart [points]="data.filteredActivity()" />
+        </article>
+      </div>
+
+      <div class="col-12 col-xl-4">
+        <article class="rl-card chart-card">
+          <header class="card-header-row">
+            <div>
+              <h2 class="rl-section-title">Status distribution</h2>
+              <p class="rl-muted">How your referral requests are progressing.</p>
+            </div>
+          </header>
+          <app-doughnut-chart [segments]="data.distribution()" />
+        </article>
+      </div>
+    </section>
+
+    <section class="row g-3 mt-1" aria-label="Recent activity">
+      <div class="col-12 col-xl-8">
+        <article class="rl-card table-card">
+          <header class="card-header-row">
+            <div>
+              <h2 class="rl-section-title">Recent referral requests</h2>
+              <p class="rl-muted">The latest requests you created.</p>
+            </div>
+            <a class="btn btn-sm btn-outline-secondary" routerLink="/referrals">View all</a>
+          </header>
+
+          @if (data.recentRequests().length === 0) {
+            <app-empty-state
+              icon="bi bi-send"
+              title="No referral requests yet"
+              message="Create your first referral request to start tracking your referral journey."
+              actionLabel="Create request"
+              actionRoute="/referrals"
+            />
+          } @else {
+            <div class="table-responsive">
+              <table class="table align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Contact</th>
+                    <th>Company</th>
+                    <th>Position</th>
+                    <th>Requested</th>
+                    <th>Status</th>
+                    <th>Updated</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (request of data.recentRequests(); track request.id) {
+                    <tr>
+                      <td class="fw-semibold">{{ request.contactName }}</td>
+                      <td>{{ request.company }}</td>
+                      <td>{{ request.position }}</td>
+                      <td class="text-nowrap">{{ request.requestDate }}</td>
+                      <td><app-status-badge [status]="request.status" /></td>
+                      <td class="text-nowrap rl-muted">{{ request.lastUpdated }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </article>
+      </div>
+
+      <div class="col-12 col-xl-4">
+        <article class="rl-card table-card">
+          <header class="card-header-row">
+            <div>
+              <h2 class="rl-section-title">Upcoming follow-ups</h2>
+              <p class="rl-muted">Stay present in every conversation.</p>
+            </div>
+            <a class="btn btn-sm btn-outline-secondary" routerLink="/follow-ups">View all</a>
+          </header>
+
+          @if (data.followUps().length === 0) {
+            <app-empty-state
+              icon="bi bi-clock-history"
+              title="No follow-ups scheduled"
+              message="Schedule a follow-up to keep your referral conversations moving."
+              actionLabel="Go to follow-ups"
+              actionRoute="/follow-ups"
+            />
+          } @else {
+            <div class="follow-up-list">
+              @for (followUp of data.followUps(); track followUp.id) {
+                <article class="follow-up-item">
+                  <div class="follow-up-item__top">
+                    <strong>{{ followUp.contactName }}</strong>
+                    <app-status-badge [status]="followUp.status" />
+                  </div>
+                  <p class="follow-up-item__company">{{ followUp.company }}</p>
+                  <p class="follow-up-item__message">{{ followUp.message }}</p>
+                  <span class="follow-up-item__date">
+                    <i class="bi bi-calendar-event"></i>
+                    {{ followUp.followUpDate }}
+                  </span>
+                </article>
+              }
+            </div>
+          }
+        </article>
+      </div>
+    </section>
+
+    <section class="rl-card quick-actions" aria-label="Quick actions">
+      <h2 class="rl-section-title">Quick actions</h2>
+      <div class="row g-3">
+        @for (action of quickActions; track action.route) {
+          <div class="col-12 col-sm-6 col-xl-3">
+            <a class="quick-action" [routerLink]="action.route">
+              <i class="bi" [ngClass]="action.icon"></i>
+              <span>{{ action.label }}</span>
+              <i class="bi bi-arrow-up-right ms-auto"></i>
+            </a>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</div>

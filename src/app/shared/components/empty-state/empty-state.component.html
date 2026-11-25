@@ -1,0 +1,10 @@
+<div class="empty-state">
+  <span class="empty-state__icon"><i class="bi" [ngClass]="icon()"></i></span>
+  <h3>{{ title() }}</h3>
+  @if (message()) {
+    <p>{{ message() }}</p>
+  }
+  @if (actionLabel() && actionRoute()) {
+    <a class="btn btn-primary btn-sm" [routerLink]="actionRoute()">{{ actionLabel() }}</a>
+  }
+</div>

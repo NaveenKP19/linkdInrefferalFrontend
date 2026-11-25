@@ -1,0 +1,62 @@
+<div class="connection-view">
+  <h2 mat-dialog-title>Connection details</h2>
+
+  <mat-dialog-content>
+    <div class="connection-view__identity">
+      <app-user-avatar [name]="fullName" size="lg" />
+      <div>
+        <h3>{{ fullName }}</h3>
+        <p>{{ connection.jobTitle }} at {{ connection.company }}</p>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+          <app-status-badge [status]="connection.strength" />
+          <span class="connection-view__category">{{ connection.category }}</span>
+        </div>
+      </div>
+    </div>
+
+    <dl class="connection-view__details">
+      <div>
+        <dt>Email</dt>
+        <dd>{{ connection.email }}</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>{{ connection.location }}</dd>
+      </div>
+      <div class="connection-view__details-wide">
+        <dt>LinkedIn profile</dt>
+        <dd>
+          <a [href]="connection.linkedinProfileUrl" target="_blank" rel="noopener noreferrer">
+            {{ connection.linkedinProfileUrl }}
+          </a>
+        </dd>
+      </div>
+      <div class="connection-view__details-wide">
+        <dt>Tags</dt>
+        <dd>
+          @if (connection.tags.length) {
+            <div class="d-flex flex-wrap gap-2">
+              @for (tag of connection.tags; track tag) {
+                <span class="connection-view__tag">{{ tag }}</span>
+              }
+            </div>
+          } @else {
+            <span class="rl-muted">No tags</span>
+          }
+        </dd>
+      </div>
+      <div class="connection-view__details-wide">
+        <dt>Notes</dt>
+        <dd>{{ connection.notes || 'No notes added.' }}</dd>
+      </div>
+      <div>
+        <dt>Added</dt>
+        <dd>{{ connection.createdAt | date: 'mediumDate' }}</dd>
+      </div>
+    </dl>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="btn btn-primary" type="button" (click)="close()">Close</button>
+  </mat-dialog-actions>
+</div>

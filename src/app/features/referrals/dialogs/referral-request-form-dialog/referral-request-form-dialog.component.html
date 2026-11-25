@@ -1,0 +1,93 @@
+<div class="referral-dialog">
+  <h2 mat-dialog-title>
+    {{ data.mode === 'add' ? 'Create referral request' : 'Edit referral request' }}
+  </h2>
+
+  <mat-dialog-content>
+    <form [formGroup]="form" novalidate>
+      <div class="row g-2">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline">
+            <mat-label>Contact name</mat-label>
+            <input matInput formControlName="contactName" />
+            @if (hasError('contactName', 'required')) {
+              <mat-error>Contact name is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline">
+            <mat-label>Company</mat-label>
+            <input matInput formControlName="company" />
+            @if (hasError('company', 'required')) {
+              <mat-error>Company is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-label>Position</mat-label>
+            <input matInput formControlName="position" />
+            @if (hasError('position', 'required')) {
+              <mat-error>Position is required.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Request date</mat-label>
+            <input matInput type="date" formControlName="requestDate" />
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              @for (status of statuses; track status) {
+                <mat-option [value]="status">{{ status }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <div class="col-md-4">
+          <mat-form-field appearance="outline">
+            <mat-label>Follow-up date</mat-label>
+            <input matInput type="date" formControlName="followUpDate" />
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-label>Message</mat-label>
+            <textarea matInput rows="4" formControlName="message"></textarea>
+            <mat-hint>Use a personal, respectful note. Never send messages automatically.</mat-hint>
+            @if (hasError('message', 'required')) {
+              <mat-error>A message is required.</mat-error>
+            } @else if (hasError('message', 'minlength')) {
+              <mat-error>Write at least 10 characters.</mat-error>
+            }
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-label>Tags</mat-label>
+            <input matInput formControlName="tags" placeholder="Design, Referral" />
+            <mat-hint>Separate tags with commas.</mat-hint>
+          </mat-form-field>
+        </div>
+        <div class="col-12">
+          <mat-form-field appearance="outline">
+            <mat-label>Notes</mat-label>
+            <textarea matInput rows="3" formControlName="notes"></textarea>
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button class="btn btn-outline-secondary" type="button" (click)="cancel()">Cancel</button>
+    <button class="btn btn-primary" type="button" (click)="onSubmit()">
+      {{ data.mode === 'add' ? 'Create request' : 'Save changes' }}
+    </button>
+  </mat-dialog-actions>
+</div>
