@@ -3,8 +3,8 @@
   [class.user-avatar--sm]="size() === 'sm'"
   [class.user-avatar--lg]="size() === 'lg'"
 >
-  @if (imageUrl()) {
-    <img [src]="imageUrl()" [alt]="name()" />
+  @if (showImage()) {
+    <img [src]="imageUrl()" [alt]="name()" (error)="onImageError()" />
   } @else {
     {{ initials() }}
   }

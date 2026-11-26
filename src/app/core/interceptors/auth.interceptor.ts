@@ -6,19 +6,28 @@ import { AuthRefreshClient } from '../services/auth-refresh-client.service';
 import { TokenStorageService } from '../services/token-storage.service';
 
 const AUTH_PATH = '/api/v1/auth/';
+const PUBLIC_AUTH_PATHS = [
+  `${AUTH_PATH}login`,
+  `${AUTH_PATH}register`,
+  `${AUTH_PATH}refresh`,
+  `${AUTH_PATH}logout`,
+  `${AUTH_PATH}linkedin/callback`,
+  `${AUTH_PATH}linkedin/exchange`,
+  `${AUTH_PATH}linkedin/complete-registration`,
+];
 
 export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const storage = inject(TokenStorageService);
   const refreshClient = inject(AuthRefreshClient);
   const accessToken = storage.accessToken();
 
-  if (!accessToken || request.url.includes(AUTH_PATH)) {
+  if (!accessToken || isPublicAuthRequest(request.url)) {
     return next(request);
   }
 
   return next(withToken(request, accessToken)).pipe(
     catchError((error: HttpErrorResponse) => {
-      if (error.status !== 401 || request.url.includes(AUTH_PATH)) {
+      if (error.status !== 401 || isPublicAuthRequest(request.url)) {
         return throwError(() => error);
       }
 
@@ -56,4 +65,8 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
 
 function withToken<T>(request: HttpRequest<T>, token: string): HttpRequest<T> {
   return request.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
+}
+
+function isPublicAuthRequest(url: string): boolean {
+  return PUBLIC_AUTH_PATHS.some((path) => url.includes(path));
 }

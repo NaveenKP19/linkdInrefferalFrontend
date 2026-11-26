@@ -13,6 +13,118 @@
     </label>
   </app-page-header>
 
+  <section class="rl-card mt-3 p-3 dashboard-page__profile" aria-label="Your profile">
+    <header class="card-header-row">
+      <div>
+        <h2 class="rl-section-title">Your profile</h2>
+        <p class="rl-muted">Details loaded from your ReferLink account.</p>
+      </div>
+      <button class="btn btn-sm btn-outline-secondary" type="button" (click)="refreshProfile()">
+        <i class="bi bi-arrow-clockwise me-1"></i>
+        Refresh
+      </button>
+    </header>
+
+    @if (profile.loading() || profiles.loading()) {
+      <app-loading-spinner label="Loading your profile..." />
+    } @else if (!profile.selected()) {
+      <app-empty-state
+        icon="bi-person-badge"
+        title="Profile unavailable"
+        [message]="profileError() || 'Unable to load your profile details.'"
+        actionLabel="Open profile"
+        actionRoute="/profile"
+      />
+    } @else {
+      <div class="dashboard-page__profile-content">
+        <app-user-avatar
+          [name]="currentUser.displayName()"
+          [imageUrl]="currentUser.avatarUrl()"
+          size="lg"
+        />
+
+        <div class="dashboard-page__profile-details">
+          <h3>{{ currentUser.displayName() }}</h3>
+          <p class="rl-muted mb-2">{{ profile.selected()?.email }}</p>
+
+          <dl class="dashboard-page__profile-fields">
+            <div>
+              <dt>Phone</dt>
+              <dd>{{ profile.selected()?.phoneNumber || 'Not provided' }}</dd>
+            </div>
+            <div>
+              <dt>Location</dt>
+              <dd>{{ profile.selected()?.location || 'Not provided' }}</dd>
+            </div>
+            <div>
+              <dt>Current role</dt>
+              <dd>{{ profiles.professional()?.currentJobTitle || 'Not provided' }}</dd>
+            </div>
+            <div>
+              <dt>Company</dt>
+              <dd>{{ profiles.professional()?.currentCompany || 'Not provided' }}</dd>
+            </div>
+            <div>
+              <dt>Experience</dt>
+              <dd>{{ profiles.professional()?.totalExperience || 'Not provided' }}</dd>
+            </div>
+            <div>
+              <dt>Preferred role</dt>
+              <dd>{{ profiles.professional()?.preferredJobRole || 'Not provided' }}</dd>
+            </div>
+            <div>
+              <dt>Preferred location</dt>
+              <dd>{{ profiles.professional()?.preferredLocation || 'Not provided' }}</dd>
+            </div>
+            <div>
+              <dt>Skills</dt>
+              <dd>{{ profiles.professional()?.skills || 'Not provided' }}</dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd>{{ profile.selected()?.linkedinProfileUrl || 'Not provided' }}</dd>
+            </div>
+            <div>
+              <dt>Headline</dt>
+              <dd>{{ profiles.professional()?.linkedinHeadline || 'Not provided' }}</dd>
+            </div>
+            <div class="dashboard-page__profile-wide">
+              <dt>About</dt>
+              <dd>{{ profiles.professional()?.linkedinAbout || 'Not provided' }}</dd>
+            </div>
+          </dl>
+
+          <a class="btn btn-sm btn-outline-primary" routerLink="/profile">Edit profile</a>
+        </div>
+      </div>
+    }
+  </section>
+
+  <section class="rl-card mt-3 p-3" aria-label="LinkedIn account status">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <i class="bi bi-linkedin fs-4 text-primary"></i>
+      @if (currentUser.linkedInStatus()?.connected) {
+        <app-user-avatar
+          [name]="currentUser.displayName()"
+          [imageUrl]="currentUser.avatarUrl()"
+          size="sm"
+        />
+        <div class="me-auto">
+          <strong>{{ currentUser.displayName() }}</strong>
+          <p class="rl-muted mb-0">LinkedIn profile connected to ReferLink.</p>
+        </div>
+        <span class="badge text-bg-success">Connected</span>
+      } @else {
+        <div class="me-auto">
+          <strong>Connect your LinkedIn profile</strong>
+          <p class="rl-muted mb-0">Use LinkedIn sign-in to link your permitted profile details.</p>
+        </div>
+        <span class="badge text-bg-secondary">Not connected</span>
+      }
+      <a class="btn btn-sm btn-outline-primary" routerLink="/settings">Manage</a>
+    </div>
+  </section>
+
   @if (data.loading()) {
     <div class="rl-card dashboard-page__state">
       <app-loading-spinner label="Loading your dashboard..." />
@@ -38,6 +150,37 @@
           />
         </div>
       }
+    </section>
+
+    <section class="rl-card mt-3" aria-label="LinkedIn outreach summary">
+      <header class="card-header-row">
+        <div>
+          <h2 class="rl-section-title">LinkedIn outreach</h2>
+          <p class="rl-muted">
+            Tracked invites and referral messages. Live LinkedIn sync needs approved API access.
+          </p>
+        </div>
+        <a class="btn btn-sm btn-outline-primary" [routerLink]="['/outreach']">Open tracker</a>
+      </header>
+      <div class="row g-3">
+        @for (stat of data.outreachStats(); track stat.key) {
+          <div class="col-12 col-sm-6 col-xl-3">
+            <a
+              class="d-block text-decoration-none"
+              [routerLink]="['/outreach']"
+              [queryParams]="{ status: stat.key, range: data.range() }"
+            >
+              <app-stat-card
+                [label]="stat.label"
+                [value]="stat.value"
+                [icon]="stat.icon"
+                [description]="stat.description"
+                [tone]="stat.tone"
+              />
+            </a>
+          </div>
+        }
+      </div>
     </section>
 
     <section class="row g-3 mt-1" aria-label="Referral charts">

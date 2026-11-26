@@ -1,0 +1,206 @@
+<div class="rl-page outreach-page">
+  <app-page-header
+    title="LinkedIn Outreach"
+    description="Track connection requests, pending invites, accepted connections, referral messages, and follow-ups."
+  >
+    <div class="d-flex gap-2">
+      <button class="btn btn-sm btn-outline-secondary" type="button" (click)="downloadResume()">
+        <i class="bi bi-file-earmark-person me-1"></i>
+        My resume
+      </button>
+      <button class="btn btn-sm btn-outline-secondary" type="button" (click)="refresh()">
+        Refresh
+      </button>
+      <button class="btn btn-primary" type="button" (click)="openAddDialog()">
+        <i class="bi bi-plus-lg me-1"></i>
+        Add outreach
+      </button>
+    </div>
+  </app-page-header>
+
+  <div class="outreach-page__notice">
+    <i class="bi bi-info-circle"></i>
+    <span>
+      This workspace tracks outreach and prepares messages. Sending on LinkedIn needs approved LinkedIn API access;
+      for now, copy the draft and send it manually from your LinkedIn or email account.
+    </span>
+  </div>
+
+  @if (data.loading()) {
+    <div class="rl-card outreach-page__state">
+      <app-loading-spinner label="Loading outreach records..." />
+    </div>
+  } @else if (data.errorMessage()) {
+    <div class="rl-card outreach-page__state">
+      <app-empty-state
+        icon="bi bi-exclamation-triangle"
+        title="Unable to load outreach"
+        [message]="data.errorMessage()"
+      />
+    </div>
+  } @else {
+    <section class="row g-3" aria-label="Outreach statistics">
+      @for (stat of data.summary(); track stat.key) {
+        <div class="col-12 col-sm-6 col-xl-3">
+          <app-stat-card
+            [label]="stat.label"
+            [value]="stat.value"
+            [icon]="stat.icon"
+            [description]="stat.description"
+            [tone]="stat.tone"
+          />
+        </div>
+      }
+    </section>
+
+    <section class="rl-card outreach-page__table-card">
+      <header class="card-header-row">
+        <div>
+          <h2 class="rl-section-title">Outreach tracker</h2>
+          <p class="rl-muted">Click an action menu to move a request forward or generate the next message.</p>
+        </div>
+        <button class="btn btn-sm btn-link" type="button" (click)="clearFilters()">Clear filters</button>
+      </header>
+
+      <app-search-filter
+        placeholder="Search contacts, companies, emails..."
+        [filters]="filters"
+        (searchChange)="onSearchChange($event)"
+        (filterChange)="onFilterChange($event)"
+      />
+
+      @if (filteredMessages().length === 0) {
+        <app-empty-state
+          icon="bi bi-send"
+          title="No outreach records found"
+          message="Add a contact or change your filters to start tracking LinkedIn outreach."
+        />
+      } @else {
+        <div class="table-responsive">
+          <table mat-table matSort [dataSource]="dataSource" class="w-100 outreach-table">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Contact</th>
+              <td mat-cell *matCellDef="let message">
+                <div class="outreach-table__person">
+                  <app-user-avatar [name]="fullName(message)" size="sm" />
+                  <div>
+                    <strong>{{ fullName(message) }}</strong>
+                    <span>{{ message.email || 'No email on file' }}</span>
+                  </div>
+                </div>
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="company">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Company</th>
+              <td mat-cell *matCellDef="let message">{{ message.company || '—' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="inviteStatus">
+              <th mat-header-cell *matHeaderCellDef mat-sort-header>Invite status</th>
+              <td mat-cell *matCellDef="let message">
+                <app-status-badge [status]="message.inviteStatus" />
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="nextFollowUpAt">
+              <th mat-header-cell *matHeaderCellDef>Next follow-up</th>
+              <td mat-cell *matCellDef="let message">{{ formatDate(message.nextFollowUpAt) }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="emailStatus">
+              <th mat-header-cell *matHeaderCellDef>Email</th>
+              <td mat-cell *matCellDef="let message">
+                <app-status-badge [status]="message.emailStatus" />
+              </td>
+            </ng-container>
+
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef class="text-end">Actions</th>
+              <td mat-cell *matCellDef="let message" class="text-end">
+                <button
+                  mat-icon-button
+                  type="button"
+                  [matMenuTriggerFor]="actionsMenu"
+                  [attr.aria-label]="'Actions for ' + fullName(message)"
+                >
+                  <i class="bi bi-three-dots-vertical"></i>
+                </button>
+                <mat-menu #actionsMenu="matMenu">
+                  <button type="button" mat-menu-item (click)="openLinkedIn(message)">
+                    <i class="bi bi-linkedin me-2"></i>
+                    Open LinkedIn profile
+                  </button>
+                  <button type="button" mat-menu-item (click)="openEditDialog(message)">
+                    <i class="bi bi-pencil me-2"></i>
+                    Edit record
+                  </button>
+                  <button type="button" mat-menu-item (click)="openMessageDialog(message, 'invite')">
+                    <i class="bi bi-chat-left-text me-2"></i>
+                    Generate invite note
+                  </button>
+                  <button type="button" mat-menu-item (click)="openMessageDialog(message, 'referral')">
+                    <i class="bi bi-send me-2"></i>
+                    Generate referral message
+                  </button>
+                  <button type="button" mat-menu-item (click)="openMessageDialog(message, 'follow-up')">
+                    <i class="bi bi-arrow-repeat me-2"></i>
+                    Generate follow-up
+                  </button>
+                  <button type="button" mat-menu-item (click)="openMessageDialog(message, 'greeting')">
+                    <i class="bi bi-hand-thumbs-up me-2"></i>
+                    Generate greeting
+                  </button>
+                  <button type="button" mat-menu-item (click)="openMessageDialog(message, 'wishes')">
+                    <i class="bi bi-gift me-2"></i>
+                    Generate occasion wishes
+                  </button>
+                  <button type="button" mat-menu-item (click)="openMessageDialog(message, 'email')">
+                    <i class="bi bi-envelope me-2"></i>
+                    Generate referral email
+                  </button>
+                  <button type="button" mat-menu-item (click)="copyText(message.referralMessage)">
+                    <i class="bi bi-clipboard me-2"></i>
+                    Copy referral message
+                  </button>
+                  <button type="button" mat-menu-item (click)="copyText(message.emailBody)">
+                    <i class="bi bi-clipboard2 me-2"></i>
+                    Copy email draft
+                  </button>
+                  <button type="button" mat-menu-item (click)="data.markInviteSent(message.id)">
+                    <i class="bi bi-check2-circle me-2"></i>
+                    Mark invite sent
+                  </button>
+                  <button type="button" mat-menu-item (click)="data.markAccepted(message.id)">
+                    <i class="bi bi-person-check me-2"></i>
+                    Mark accepted
+                  </button>
+                  <button type="button" mat-menu-item (click)="data.markDeclined(message.id)">
+                    <i class="bi bi-person-x me-2"></i>
+                    Mark declined
+                  </button>
+                  <button type="button" mat-menu-item (click)="data.markContacted(message.id)">
+                    <i class="bi bi-clock-history me-2"></i>
+                    Mark contacted and schedule follow-up
+                  </button>
+                  <button type="button" mat-menu-item (click)="markEmailSent(message)">
+                    <i class="bi bi-envelope-check me-2"></i>
+                    Mark email sent
+                  </button>
+                  <button type="button" mat-menu-item (click)="confirmDelete(message)">
+                    <i class="bi bi-trash me-2"></i>
+                    Remove record
+                  </button>
+                </mat-menu>
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+        <mat-paginator [pageSize]="8" [pageSizeOptions]="[8, 15, 25]" showFirstLastButtons />
+      }
+    </section>
+  }
+</div>

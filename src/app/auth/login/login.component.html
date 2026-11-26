@@ -78,6 +78,16 @@
 
   </form>
 
+  <div class="auth-form__divider">or</div>
+  <button
+    class="btn btn-outline-secondary auth-form__preview"
+    type="button"
+    (click)="signInWithLinkedIn()"
+  >
+    <i class="bi bi-linkedin me-1"></i>
+    Continue with LinkedIn
+  </button>
+
   <p class="auth-form__footer">
     New to ReferLink? <a class="auth-form__link" routerLink="/register">Create account</a>
   </p>

@@ -46,6 +46,7 @@ export class ProfileService {
           this.users.update((users) =>
             users.map((user) => (user.id === updated.id ? updated : user)),
           );
+          this.auth.updateUser(updated);
           this.saving.set(false);
         },
         error: () => this.saving.set(false),

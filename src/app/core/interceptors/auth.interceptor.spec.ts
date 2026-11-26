@@ -9,6 +9,7 @@ import { TokenStorageService } from '../services/token-storage.service';
 
 const usersUrl = `${environment.apiBaseUrl}/api/v1/users`;
 const refreshUrl = `${environment.apiBaseUrl}/api/v1/auth/refresh`;
+const linkedInStatusUrl = `${environment.apiBaseUrl}/api/v1/auth/linkedin/status`;
 
 const response: AuthResponse = {
   accessToken: 'old-access',
@@ -58,6 +59,15 @@ describe('authInterceptor', () => {
     expect(request.request.headers.get('Authorization')).toBe('Bearer old-access');
 
     request.flush([]);
+  });
+
+  it('adds the bearer token to LinkedIn status requests', () => {
+    http.get(linkedInStatusUrl).subscribe();
+
+    const request = httpMock.expectOne(linkedInStatusUrl);
+    expect(request.request.headers.get('Authorization')).toBe('Bearer old-access');
+
+    request.flush({ connected: false });
   });
 
   it('refreshes the token and retries on 401', () => {

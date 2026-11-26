@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import { RegisterRequest } from '../../core/models/auth.model';
 import { AuthService } from '../../core/services/auth.service';
+import { LinkedInOAuthApiService } from '../../core/services/linkedin-oauth-api.service';
 import { apiErrorMessage } from '../../core/utils/api-error';
 import { passwordMatchValidator } from '../../shared/validators/form.validators';
 
@@ -25,6 +26,7 @@ type RegisterField =
 })
 export class RegisterComponent {
   private readonly auth = inject(AuthService);
+  private readonly linkedIn = inject(LinkedInOAuthApiService);
   private readonly router = inject(Router);
 
   readonly submitted = signal(false);
@@ -80,6 +82,10 @@ export class RegisterComponent {
 
   togglePassword(): void {
     this.passwordVisible.update((visible) => !visible);
+  }
+
+  signInWithLinkedIn(): void {
+    this.linkedIn.startPublicSignIn();
   }
 
   onSubmit(): void {

@@ -1,7 +1,7 @@
 import { Injectable, computed, inject } from '@angular/core';
 import { Observable, catchError, map, of, tap, throwError } from 'rxjs';
 
-import { AuthUser, RegisterRequest } from '../models/auth.model';
+import { AuthResponse, AuthUser, RegisterRequest } from '../models/auth.model';
 import { UserAccount } from '../models/user.model';
 import { AuthApiService } from './auth-api.service';
 import { AuthRefreshClient } from './auth-refresh-client.service';
@@ -33,6 +33,10 @@ export class AuthService {
       tap((response) => this.storage.saveSession(response, false)),
       map((response) => response.user),
     );
+  }
+
+  saveSession(response: AuthResponse, rememberMe = false): void {
+    this.storage.saveSession(response, rememberMe);
   }
 
   refreshSession(): Observable<AuthUser> {
@@ -67,6 +71,10 @@ export class AuthService {
 
   loadCurrentUser(): Observable<UserAccount> {
     return this.api.me().pipe(tap((user) => this.storage.updateUser(user)));
+  }
+
+  updateUser(user: AuthUser): void {
+    this.storage.updateUser(user);
   }
 
   clearSession(): void {

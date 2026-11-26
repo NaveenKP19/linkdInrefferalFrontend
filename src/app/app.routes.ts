@@ -1,12 +1,30 @@
 import { Routes } from '@angular/router';
 
 import { authGuard, guestGuard } from './core/guards/auth.guard';
+import { linkedInCallbackGuard } from './core/guards/linkedin-callback.guard';
 import { AuthLayoutComponent } from './core/layouts/auth-layout/auth-layout.component';
 import { MainLayoutComponent } from './core/layouts/main-layout/main-layout.component';
 import { NotFoundComponent } from './core/pages/not-found/not-found.component';
 
+const loadLinkedInCallback = () =>
+  import('./auth/linkedin-callback/linkedin-callback.component').then(
+    (module) => module.LinkedInCallbackComponent,
+  );
+
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
+  {
+    path: 'linkedin/callback',
+    loadComponent: loadLinkedInCallback,
+    canActivate: [linkedInCallbackGuard],
+    data: { title: 'LinkedIn sign-in' },
+  },
+  {
+    path: 'auth/linkedin/callback',
+    loadComponent: loadLinkedInCallback,
+    canActivate: [linkedInCallbackGuard],
+    data: { title: 'LinkedIn sign-in' },
+  },
 
   {
     path: 'login',
@@ -95,6 +113,14 @@ export const routes: Routes = [
             (module) => module.ConnectionsPageComponent,
           ),
         data: { title: 'LinkedIn Connections' },
+      },
+      {
+        path: 'outreach',
+        loadComponent: () =>
+          import('./features/outreach/pages/outreach-page/outreach-page.component').then(
+            (module) => module.OutreachPageComponent,
+          ),
+        data: { title: 'LinkedIn Outreach' },
       },
       {
         path: 'opportunities',

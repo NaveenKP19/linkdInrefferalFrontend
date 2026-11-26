@@ -12,7 +12,7 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { filter, map, startWith } from 'rxjs';
 
-import { AuthService } from '../../../core/services/auth.service';
+import { CurrentUserService } from '../../../core/services/current-user.service';
 import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
 
 @Component({
@@ -29,7 +29,7 @@ export class HeaderComponent {
   readonly logout = output<void>();
 
   private readonly router = inject(Router);
-  private readonly auth = inject(AuthService);
+  private readonly currentUser = inject(CurrentUserService);
 
   readonly searchTerm = signal('');
 
@@ -44,13 +44,8 @@ export class HeaderComponent {
 
   readonly pageTitle = computed(() => this.pageTitleSource() || 'Dashboard');
 
-  readonly displayName = computed(() => {
-    const user = this.auth.currentUser();
-    if (!user) {
-      return 'Guest User';
-    }
-    return `${user.firstName} ${user.lastName}`.trim() || user.email;
-  });
+  readonly displayName = this.currentUser.displayName;
+  readonly avatarUrl = this.currentUser.avatarUrl;
 
   onSearchInput(event: Event): void {
     this.searchTerm.set((event.target as HTMLInputElement).value);

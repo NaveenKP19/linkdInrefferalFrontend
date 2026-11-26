@@ -1,0 +1,38 @@
+.outreach-page__notice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 0.75rem;
+  background: rgba(13, 110, 253, 0.08);
+  color: var(--bs-secondary-color);
+  font-size: 0.9rem;
+}
+
+.outreach-page__state {
+  display: grid;
+  place-items: center;
+  min-height: 18rem;
+}
+
+.outreach-page__table-card {
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+.outreach-table__person {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+
+  div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  span {
+    color: var(--bs-secondary-color);
+    font-size: 0.8rem;
+  }
+}

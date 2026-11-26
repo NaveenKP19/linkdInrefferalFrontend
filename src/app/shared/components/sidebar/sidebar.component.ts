@@ -29,6 +29,11 @@ export class SidebarComponent {
       icon: 'bi-people',
     },
     {
+      label: 'LinkedIn Outreach',
+      route: '/outreach',
+      icon: 'bi-chat-dots',
+    },
+    {
       label: 'Referral Opportunities',
       route: '/opportunities',
       icon: 'bi-briefcase',

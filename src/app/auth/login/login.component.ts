@@ -3,6 +3,7 @@ import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../core/services/auth.service';
+import { LinkedInOAuthApiService } from '../../core/services/linkedin-oauth-api.service';
 import { apiErrorMessage } from '../../core/utils/api-error';
 
 @Component({
@@ -15,6 +16,7 @@ import { apiErrorMessage } from '../../core/utils/api-error';
 })
 export class LoginComponent {
   private readonly auth = inject(AuthService);
+  private readonly linkedIn = inject(LinkedInOAuthApiService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
@@ -69,6 +71,10 @@ export class LoginComponent {
         );
       },
     });
+  }
+
+  signInWithLinkedIn(): void {
+    this.linkedIn.startPublicSignIn();
   }
 
   private resolveReturnUrl(): string {

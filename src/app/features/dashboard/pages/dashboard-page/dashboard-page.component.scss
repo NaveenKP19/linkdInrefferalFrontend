@@ -29,6 +29,52 @@
   &__state {
     padding: 1rem;
   }
+
+  &__profile-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  &__profile-details {
+    flex: 1 1 320px;
+
+    h3 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+  }
+
+  &__profile-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem 1.25rem;
+    margin: 1rem 0;
+
+    div {
+      min-width: 0;
+    }
+
+    dt {
+      color: var(--rl-text-muted);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      margin: 0.2rem 0 0;
+      font-size: 0.8rem;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  &__profile-wide {
+    grid-column: 1 / -1;
+  }
 }
 
 .card-header-row {

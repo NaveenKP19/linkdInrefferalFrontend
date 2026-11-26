@@ -227,6 +227,18 @@ export class ConnectionsPageComponent implements AfterViewInit {
     });
   }
 
+  createOutreach(connection: Connection): void {
+    this.router.navigate(['/outreach'], {
+      queryParams: {
+        connectionId: connection.id,
+        name: this.fullName(connection),
+        company: connection.company,
+        profileUrl: connection.linkedinProfileUrl,
+        email: connection.email,
+      },
+    });
+  }
+
   openLinkedIn(connection: Connection): void {
     window.open(connection.linkedinProfileUrl, '_blank', 'noopener,noreferrer');
   }

@@ -34,11 +34,11 @@
       <div class="col-12 col-xl-4">
         <article class="rl-card profile-summary">
           <app-user-avatar
-            [name]="displayName()"
-            [imageUrl]="profiles.avatarUrl() ?? undefined"
+            [name]="currentUser.displayName()"
+            [imageUrl]="currentUser.avatarUrl()"
             size="lg"
           />
-          <h2>{{ displayName() }}</h2>
+          <h2>{{ currentUser.displayName() }}</h2>
           <p class="rl-muted">{{ profile.selected()?.email }}</p>
 
           <label class="btn btn-sm btn-outline-secondary" for="avatar-upload">

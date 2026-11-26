@@ -67,7 +67,7 @@
       aria-label="Profile menu"
       [matMenuTriggerFor]="profileMenu"
     >
-      <app-user-avatar [name]="displayName()" />
+      <app-user-avatar [name]="displayName()" [imageUrl]="avatarUrl()" />
       <span class="app-header__profile-name">{{ displayName() }}</span>
       <i class="bi bi-chevron-down app-header__chevron"></i>
     </button>

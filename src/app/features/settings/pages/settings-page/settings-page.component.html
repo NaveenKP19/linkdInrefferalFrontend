@@ -139,6 +139,61 @@
       </article>
 
       <article class="rl-card settings-page__card mt-3">
+        <h2 class="rl-section-title">LinkedIn account</h2>
+        <p class="rl-muted">
+          Sign in with LinkedIn to access ReferLink and link your permitted profile details.
+        </p>
+
+        @if (currentUser.linkedInLoading()) {
+          <div class="settings-page__integration">
+            <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+            <span>Loading LinkedIn connection...</span>
+          </div>
+        } @else if (currentUser.linkedInStatus()?.connected) {
+          <div class="settings-page__integration">
+            <app-user-avatar
+              [name]="linkedInDisplayName()"
+              [imageUrl]="currentUser.avatarUrl()"
+              size="sm"
+            />
+            <div class="flex-grow-1">
+              <strong>{{ linkedInDisplayName() }}</strong>
+              <p>{{ currentUser.linkedInStatus()?.email || currentUser.email() || 'No email shared by LinkedIn' }}</p>
+              @if (currentUser.linkedInStatus()?.connectedAt) {
+                <small class="rl-muted">
+                  Connected {{ formatConnectedAt(currentUser.linkedInStatus()?.connectedAt ?? null) }}
+                </small>
+              }
+            </div>
+            <span class="badge text-bg-success">Connected</span>
+          </div>
+          <button
+            class="btn btn-outline-secondary mt-3"
+            type="button"
+            [disabled]="linkedInDisconnecting()"
+            (click)="disconnectLinkedIn()"
+          >
+            <i class="bi bi-link-45deg me-1"></i>
+            {{ linkedInDisconnecting() ? 'Disconnecting...' : 'Disconnect LinkedIn' }}
+          </button>
+        } @else {
+          <button
+            class="btn btn-outline-primary"
+            type="button"
+            [disabled]="linkedInConnecting()"
+            (click)="connectLinkedIn()"
+          >
+            <i class="bi bi-linkedin me-1"></i>
+            {{ linkedInConnecting() ? 'Connecting...' : 'Connect LinkedIn' }}
+          </button>
+        }
+
+        @if (currentUser.linkedInError()) {
+          <div class="text-danger small mt-2">{{ currentUser.linkedInError() }}</div>
+        }
+      </article>
+
+      <article class="rl-card settings-page__card mt-3">
         <h2 class="rl-section-title">Integrations</h2>
         <p class="rl-muted">These connections are intentionally left unconfigured in this build.</p>
 

@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   OnInit,
-  computed,
   effect,
   inject,
   signal,
@@ -23,6 +22,7 @@ import {
   ProfilesApiService,
 } from '../../../../core/services/profiles-api.service';
 import { UserAccountRequest } from '../../../../core/models/user.model';
+import { CurrentUserService } from '../../../../core/services/current-user.service';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { LoadingSpinnerComponent } from '../../../../shared/components/loading-spinner/loading-spinner.component';
 import { PageHeaderComponent } from '../../../../shared/components/page-header/page-header.component';
@@ -70,6 +70,7 @@ type ProfileField = keyof ProfileFormValue;
 export class ProfilePageComponent implements OnInit {
   readonly profile = inject(ProfileService);
   readonly profiles = inject(ProfilesApiService);
+  readonly currentUser = inject(CurrentUserService);
 
   readonly submitted = signal(false);
   readonly message = signal('');
@@ -108,14 +109,6 @@ export class ProfilePageComponent implements OnInit {
     }),
     linkedinHeadline: new FormControl('', { nonNullable: true }),
     linkedinAbout: new FormControl('', { nonNullable: true }),
-  });
-
-  readonly displayName = computed(() => {
-    const user = this.profile.selected();
-    if (!user) {
-      return 'Profile User';
-    }
-    return `${user.firstName} ${user.lastName}`.trim();
   });
 
   readonly experienceOptions = [
@@ -162,7 +155,7 @@ export class ProfilePageComponent implements OnInit {
 
   refresh(): void {
     this.profile.loadUsers();
-    this.profiles.load();
+    this.currentUser.refresh();
   }
 
   hasError(field: ProfileField, error: string): boolean {

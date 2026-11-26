@@ -1,0 +1,53 @@
+<div class="auth-form">
+  <div class="auth-form__brand"><i class="bi bi-linkedin"></i> ReferLink</div>
+  <h1 class="auth-form__title">LinkedIn sign-in</h1>
+  <p class="auth-form__subtitle">Securely finishing your sign-in with LinkedIn.</p>
+
+  @if (mode() === 'loading') {
+    <div class="auth-form__notice">
+      <span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>
+      <span>{{ message() }}</span>
+    </div>
+  } @else if (mode() === 'email') {
+    <div class="auth-form__notice">
+      <i class="bi bi-envelope-check"></i>
+      <span>{{ message() }}</span>
+    </div>
+
+    <form
+      class="auth-form__form"
+      [formGroup]="emailForm"
+      (ngSubmit)="onSubmitEmail()"
+      novalidate
+    >
+      <label class="auth-form__label" for="linkedin-email">Email address</label>
+      <input
+        id="linkedin-email"
+        class="form-control auth-form__control"
+        type="email"
+        autocomplete="email"
+        placeholder="you@example.com"
+        formControlName="email"
+        [class.is-invalid]="hasEmailError('required') || hasEmailError('email')"
+      />
+      @if (hasEmailError('required')) {
+        <div class="auth-form__feedback">Email address is required.</div>
+      } @else if (hasEmailError('email')) {
+        <div class="auth-form__feedback">Enter a valid email address.</div>
+      }
+
+      <button
+        class="btn btn-primary auth-form__submit mt-3"
+        type="submit"
+        [disabled]="submitting()"
+      >
+        {{ submitting() ? 'Creating account...' : 'Finish sign-in' }}
+      </button>
+    </form>
+  } @else {
+    <div class="auth-form__error">{{ message() }}</div>
+    <a class="btn btn-outline-secondary auth-form__preview" routerLink="/login">
+      Back to sign in
+    </a>
+  }
+</div>

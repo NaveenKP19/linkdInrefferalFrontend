@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, OnDestroy, inject, signal } from '@angular/core';
 import { catchError, finalize, of } from 'rxjs';
 
 import { apiErrorMessage } from '../utils/api-error';
@@ -27,9 +27,13 @@ export interface ProfileFileInfo {
 export type ProfileFileKind = 'avatar' | 'resume';
 
 @Injectable({ providedIn: 'root' })
-export class ProfilesApiService {
+export class ProfilesApiService implements OnDestroy {
   private readonly http = inject(HttpClient);
   private readonly url = `${environment.apiBaseUrl}/api/v1/profiles/me`;
+  private loaded = false;
+  private loadInFlight = false;
+  private loadVersion = 0;
+  private avatarVersion = 0;
 
   readonly professional = signal<ProfessionalProfile | null>(null);
   readonly avatarFile = signal<ProfileFileInfo | null>(null);
@@ -40,11 +44,25 @@ export class ProfilesApiService {
   readonly saving = signal(false);
   readonly errorMessage = signal('');
 
-  constructor() {
+  ngOnDestroy(): void {
+    this.revokeAvatarUrl();
+  }
+
+  ensureLoaded(): void {
     this.load();
   }
 
-  load(): void {
+  load(force = false): void {
+    if (this.loadInFlight && !force) {
+      return;
+    }
+
+    if (this.loaded && !force) {
+      return;
+    }
+
+    const version = ++this.loadVersion;
+    this.loadInFlight = true;
     this.loading.set(true);
     this.errorMessage.set('');
 
@@ -52,15 +70,44 @@ export class ProfilesApiService {
       .get<ProfessionalProfile>(this.url)
       .pipe(
         catchError((error: unknown) => {
-          this.errorMessage.set(apiErrorMessage(error, 'Unable to load your profile details.'));
+          if (version === this.loadVersion) {
+            this.errorMessage.set(
+              apiErrorMessage(error, 'Unable to load your profile details.'),
+            );
+          }
           return of(null);
         }),
-        finalize(() => this.loading.set(false)),
+        finalize(() => {
+          if (version !== this.loadVersion) {
+            return;
+          }
+          this.loading.set(false);
+          this.loadInFlight = false;
+          this.loaded = true;
+        }),
       )
-      .subscribe((profile) => this.professional.set(profile));
+      .subscribe((profile) => {
+        if (version === this.loadVersion) {
+          this.professional.set(profile);
+        }
+      });
 
-    this.loadFileMetadata('avatar');
-    this.loadFileMetadata('resume');
+    this.loadFileMetadata('avatar', version);
+    this.loadFileMetadata('resume', version);
+  }
+
+  reset(): void {
+    this.loadVersion++;
+    this.avatarVersion++;
+    this.professional.set(null);
+    this.avatarFile.set(null);
+    this.resumeFile.set(null);
+    this.revokeAvatarUrl();
+    this.loaded = false;
+    this.loadInFlight = false;
+    this.loading.set(false);
+    this.saving.set(false);
+    this.errorMessage.set('');
   }
 
   update(request: ProfessionalProfile, onSaved: () => void): void {
@@ -168,13 +215,17 @@ export class ProfilesApiService {
       });
   }
 
-  private loadFileMetadata(kind: ProfileFileKind): void {
+  private loadFileMetadata(kind: ProfileFileKind, version: number): void {
     this.http
       .get<ProfileFileInfo>(`${this.url}/${kind}`)
       .pipe(
         catchError(() => of(null)),
       )
       .subscribe((info) => {
+        if (version !== this.loadVersion) {
+          return;
+        }
+
         if (kind === 'avatar') {
           this.avatarFile.set(info);
           if (info) {
@@ -187,10 +238,8 @@ export class ProfilesApiService {
   }
 
   private refreshAvatarPreview(): void {
-    const current = this.avatarUrl();
-    if (current) {
-      URL.revokeObjectURL(current);
-    }
+    const version = ++this.avatarVersion;
+    this.revokeAvatarUrl();
 
     this.http
       .get(`${this.url}/avatar/content`, { responseType: 'blob' })
@@ -198,7 +247,17 @@ export class ProfilesApiService {
         catchError(() => of(null)),
       )
       .subscribe((blob) => {
-        this.avatarUrl.set(blob ? URL.createObjectURL(blob) : null);
+        if (version === this.avatarVersion) {
+          this.avatarUrl.set(blob ? URL.createObjectURL(blob) : null);
+        }
       });
+  }
+
+  private revokeAvatarUrl(): void {
+    const current = this.avatarUrl();
+    if (current) {
+      URL.revokeObjectURL(current);
+      this.avatarUrl.set(null);
+    }
   }
 }

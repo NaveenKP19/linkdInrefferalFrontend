@@ -40,6 +40,7 @@ export class AnalyticsApiService {
   private readonly url = `${environment.apiBaseUrl}/api/v1/analytics`;
 
   readonly stats = signal<DashboardStat[]>([]);
+  readonly outreachStats = signal<DashboardStat[]>([]);
   readonly activity = signal<ActivityPoint[]>([]);
   readonly distribution = signal<StatusSlice[]>([]);
   readonly recentRequests = signal<RecentReferral[]>([]);
@@ -99,5 +100,16 @@ export class AnalyticsApiService {
           })),
         );
       });
+
+    this.loadOutreachStats();
+  }
+
+  private loadOutreachStats(): void {
+    this.http
+      .get<DashboardStat[]>(`${this.url}/outreach-summary`, {
+        params: { range: this.range() },
+      })
+      .pipe(catchError(() => of([])))
+      .subscribe((stats) => this.outreachStats.set(stats ?? []));
   }
 }

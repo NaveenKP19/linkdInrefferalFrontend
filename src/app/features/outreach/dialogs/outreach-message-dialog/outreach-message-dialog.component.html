@@ -1,0 +1,43 @@
+<h2 mat-dialog-title>Generate outreach message</h2>
+<mat-dialog-content>
+  <p class="rl-muted">
+    Drafts are generated locally. Review the message, copy it, and send it from LinkedIn or your email client.
+  </p>
+
+  <div class="row g-2 mb-3">
+    <div class="col-12 col-md-7">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Message type</mat-label>
+        <mat-select [value]="kind()" (selectionChange)="onKindChange($event)">
+          @for (option of kinds; track option) {
+            <mat-option [value]="option">{{ kindLabel(option) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div class="col-12 col-md-5 d-flex align-items-end gap-2">
+      <button class="btn btn-outline-secondary mb-2" type="button" (click)="regenerate()">Regenerate</button>
+      <button class="btn btn-outline-secondary mb-2" type="button" (click)="profiles.downloadFile('resume')">
+        Download my resume
+      </button>
+    </div>
+  </div>
+
+  <mat-form-field appearance="outline" class="w-100">
+    <mat-label>{{ kindLabel(kind()) }}</mat-label>
+    <textarea matInput rows="10" [formControl]="text"></textarea>
+  </mat-form-field>
+
+  @if (profiles.errorMessage()) {
+    <p class="text-danger small">{{ profiles.errorMessage() }}</p>
+  }
+
+  @if (copied()) {
+    <p class="text-success small">Copied to clipboard.</p>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+  <button mat-button type="button" (click)="copy()">Copy</button>
+  <button mat-flat-button color="primary" type="button" (click)="save()">Save draft</button>
+</mat-dialog-actions>

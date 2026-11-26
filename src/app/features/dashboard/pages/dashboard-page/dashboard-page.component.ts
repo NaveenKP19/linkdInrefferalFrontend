@@ -1,8 +1,16 @@
 import { NgClass } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { TimeRange } from '../../../../core/models/dashboard.model';
+import { CurrentUserService } from '../../../../core/services/current-user.service';
+import { ProfilesApiService } from '../../../../core/services/profiles-api.service';
 import { DoughnutChartComponent } from '../../../../shared/components/charts/doughnut-chart/doughnut-chart.component';
 import { LineChartComponent } from '../../../../shared/components/charts/line-chart/line-chart.component';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
@@ -10,6 +18,8 @@ import { LoadingSpinnerComponent } from '../../../../shared/components/loading-s
 import { PageHeaderComponent } from '../../../../shared/components/page-header/page-header.component';
 import { StatCardComponent } from '../../../../shared/components/stat-card/stat-card.component';
 import { StatusBadgeComponent } from '../../../../shared/components/status-badge/status-badge.component';
+import { UserAvatarComponent } from '../../../../shared/components/user-avatar/user-avatar.component';
+import { ProfileService } from '../../../profile/services/profile.service';
 import { AnalyticsApiService } from '../../services/analytics-api.service';
 
 interface RangeOption {
@@ -30,13 +40,21 @@ interface RangeOption {
     DoughnutChartComponent,
     EmptyStateComponent,
     LoadingSpinnerComponent,
+    UserAvatarComponent,
   ],
   templateUrl: './dashboard-page.component.html',
   styleUrl: './dashboard-page.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class DashboardPageComponent {
+export class DashboardPageComponent implements OnInit {
   readonly data = inject(AnalyticsApiService);
+  readonly profile = inject(ProfileService);
+  readonly profiles = inject(ProfilesApiService);
+  readonly currentUser = inject(CurrentUserService);
+
+  readonly profileError = computed(
+    () => this.profile.errorMessage() || this.profiles.errorMessage(),
+  );
 
   readonly ranges: RangeOption[] = [
     { value: '7d', label: 'Last 7 days' },
@@ -47,6 +65,7 @@ export class DashboardPageComponent {
   ];
 
   readonly quickActions = [
+    { label: 'Track LinkedIn Outreach', route: '/outreach', icon: 'bi-chat-dots' },
     { label: 'Add Connection', route: '/connections', icon: 'bi-person-plus' },
     {
       label: 'Create Referral Request',
@@ -64,6 +83,16 @@ export class DashboardPageComponent {
       icon: 'bi-megaphone',
     },
   ];
+
+  ngOnInit(): void {
+    this.profile.loadUsers();
+    this.currentUser.ensureLoaded();
+  }
+
+  refreshProfile(): void {
+    this.profile.loadUsers();
+    this.currentUser.refresh();
+  }
 
   onRangeChange(event: Event): void {
     this.data.setRange((event.target as HTMLSelectElement).value as TimeRange);
