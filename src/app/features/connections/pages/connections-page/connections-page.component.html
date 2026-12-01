@@ -3,11 +3,53 @@
     title="LinkedIn Connections"
     description="Keep your professional network organized and referral-ready."
   >
+    <button class="btn btn-outline-secondary" type="button" (click)="exportCsv()" [disabled]="exporting()">
+      @if (exporting()) {
+        <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+      } @else {
+        <i class="bi bi-download me-1"></i>
+      }
+      Export CSV
+    </button>
+    <button class="btn btn-outline-secondary" type="button" (click)="csvInput.click()" [disabled]="importing()">
+      @if (importing()) {
+        <span class="spinner-border spinner-border-sm me-1" aria-hidden="true"></span>
+      } @else {
+        <i class="bi bi-upload me-1"></i>
+      }
+      Import CSV
+    </button>
     <button class="btn btn-primary" type="button" (click)="openAddDialog()">
       <i class="bi bi-person-plus me-1"></i>
       Add connection
     </button>
+    <input
+      #csvInput
+      type="file"
+      accept=".csv,text/csv"
+      hidden
+      (change)="onCsvSelected($event)"
+    />
   </app-page-header>
+
+  @if (importMessage()) {
+    <div class="alert alert-success" role="status">{{ importMessage() }}</div>
+  }
+
+  @if (importError()) {
+    <div class="alert alert-danger" role="alert">{{ importError() }}</div>
+  }
+
+  @if (importErrors().length) {
+    <div class="alert alert-warning" role="alert">
+      <strong>Rows that could not be imported:</strong>
+      <ul class="mb-0 mt-2">
+        @for (error of importErrors(); track error.row + error.message) {
+          <li>Row {{ error.row }}: {{ error.message }}</li>
+        }
+      </ul>
+    </div>
+  }
 
   <section class="row g-3 mb-3" aria-label="Connection statistics">
     @for (stat of data.stats(); track stat.key) {

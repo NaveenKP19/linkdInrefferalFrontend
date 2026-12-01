@@ -39,6 +39,18 @@ export class AuthService {
     this.storage.saveSession(response, rememberMe);
   }
 
+  forgotPassword(email: string): Observable<void> {
+    return this.api.forgotPassword({ email });
+  }
+
+  resetPassword(token: string, newPassword: string): Observable<void> {
+    return this.api.resetPassword({ token, newPassword });
+  }
+
+  setPassword(currentPassword: string, newPassword: string): Observable<void> {
+    return this.api.setPassword({ currentPassword, newPassword });
+  }
+
   refreshSession(): Observable<AuthUser> {
     const refreshToken = this.storage.refreshToken();
     if (!refreshToken) {

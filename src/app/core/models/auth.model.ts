@@ -3,6 +3,7 @@ export interface AuthUser {
   firstName: string;
   lastName: string;
   email: string;
+  passwordConfigured?: boolean;
 }
 
 export interface LoginRequest {
@@ -22,6 +23,20 @@ export interface RegisterRequest {
 
 export interface RefreshTokenRequest {
   refreshToken: string;
+}
+
+export interface ForgotPasswordRequest {
+  email: string;
+}
+
+export interface ResetPasswordRequest {
+  token: string;
+  newPassword: string;
+}
+
+export interface SetPasswordRequest {
+  currentPassword?: string;
+  newPassword: string;
 }
 
 export interface AuthResponse {

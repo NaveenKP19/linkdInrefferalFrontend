@@ -5,15 +5,18 @@ import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { Router } from '@angular/router';
+import { finalize } from 'rxjs';
 
 import {
   Connection,
+  ConnectionImportError,
   ConnectionRequest,
 } from '../../../../core/models/connection.model';
 import {
   FilterDefinition,
   FilterSelection,
 } from '../../../../core/models/search-filter.model';
+import { apiErrorMessage } from '../../../../core/utils/api-error';
 import { EmptyStateComponent } from '../../../../shared/components/empty-state/empty-state.component';
 import { PageHeaderComponent } from '../../../../shared/components/page-header/page-header.component';
 import { SearchFilterComponent } from '../../../../shared/components/search-filter/search-filter.component';
@@ -93,6 +96,11 @@ export class ConnectionsPageComponent implements AfterViewInit {
   readonly dataSource = new MatTableDataSource<Connection>([]);
   readonly search = signal('');
   readonly selectedFilters = signal<Record<string, string>>({});
+  readonly importing = signal(false);
+  readonly exporting = signal(false);
+  readonly importMessage = signal('');
+  readonly importError = signal('');
+  readonly importErrors = signal<ConnectionImportError[]>([]);
 
   readonly filteredConnections = computed(() => {
     const term = this.search().trim().toLowerCase();
@@ -160,6 +168,81 @@ export class ConnectionsPageComponent implements AfterViewInit {
   clearFilters(): void {
     this.search.set('');
     this.selectedFilters.set({});
+  }
+
+  onCsvSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+
+    if (!file) {
+      return;
+    }
+
+    this.importMessage.set('');
+    this.importError.set('');
+    this.importErrors.set([]);
+    this.importing.set(true);
+
+    this.data
+      .importCsv(file)
+      .pipe(
+        finalize(() => {
+          this.importing.set(false);
+          this.cdr.markForCheck();
+        }),
+      )
+      .subscribe({
+        next: (result) => {
+          const skippedText = result.skipped
+            ? ` ${result.skipped} row${result.skipped === 1 ? '' : 's'} skipped.`
+            : '';
+          this.importMessage.set(`Imported ${result.imported} connection${result.imported === 1 ? '' : 's'}.${skippedText}`);
+          this.importErrors.set(result.errors);
+
+          if (result.imported > 0) {
+            this.data.load();
+          }
+
+          this.cdr.markForCheck();
+        },
+        error: (error: unknown) => {
+          this.importError.set(apiErrorMessage(error, 'Unable to import the CSV file.'));
+          this.cdr.markForCheck();
+        },
+      });
+  }
+
+  exportCsv(): void {
+    this.importMessage.set('');
+    this.importError.set('');
+    this.importErrors.set([]);
+    this.exporting.set(true);
+
+    this.data
+      .exportCsv()
+      .pipe(
+        finalize(() => {
+          this.exporting.set(false);
+          this.cdr.markForCheck();
+        }),
+      )
+      .subscribe({
+        next: (blob) => {
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `connections-${new Date().toISOString().slice(0, 10)}.csv`;
+          link.click();
+          link.remove();
+          URL.revokeObjectURL(url);
+          this.cdr.markForCheck();
+        },
+        error: (error: unknown) => {
+          this.importError.set(apiErrorMessage(error, 'Unable to export connections.'));
+          this.cdr.markForCheck();
+        },
+      });
   }
 
   openAddDialog(): void {

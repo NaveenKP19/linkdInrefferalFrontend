@@ -1,0 +1,84 @@
+<div class="rl-page notifications-page">
+  <app-page-header
+    title="Notifications"
+    description="Review reminders and status changes from your referral workflow."
+  >
+    <span class="notifications-page__notice">
+      <i class="bi bi-bell"></i>
+      {{ data.unreadCount() }} unread
+    </span>
+    <button
+      class="btn btn-outline-secondary"
+      type="button"
+      [disabled]="data.unreadCount() === 0 || data.loading()"
+      (click)="markAllRead()"
+    >
+      <i class="bi bi-check2-all me-1"></i>
+      Mark all read
+    </button>
+  </app-page-header>
+
+  @if (data.errorMessage()) {
+    <div class="alert alert-danger" role="alert">{{ data.errorMessage() }}</div>
+  }
+
+  <article class="rl-card notifications-page__card">
+    <header class="card-header-row notifications-page__toolbar">
+      <div>
+        <h2 class="rl-section-title">Notification center</h2>
+        <p class="rl-muted">Follow-up reminders, referral updates, and application status changes.</p>
+      </div>
+      <div class="form-check form-switch mb-0">
+        <input
+          class="form-check-input"
+          type="checkbox"
+          role="switch"
+          id="unreadOnly"
+          [checked]="unreadOnly()"
+          (change)="toggleUnreadOnly($event)"
+        />
+        <label class="form-check-label" for="unreadOnly">Unread only</label>
+      </div>
+    </header>
+
+    @if (data.loading() && data.notifications().length === 0) {
+      <div class="notifications-page__loading">
+        <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+        <span>Loading notifications...</span>
+      </div>
+    } @else if (visible().length === 0) {
+      <app-empty-state
+        icon="bi bi-bell-slash"
+        title="No notifications"
+        message="You are all caught up. New reminders and status changes will appear here."
+      />
+    } @else {
+      <div class="notifications-page__list">
+        @for (notification of visible(); track notification.id) {
+          <button
+            type="button"
+            class="notifications-page__item"
+            [class.notifications-page__item--unread]="!notification.read"
+            (click)="openNotification(notification)"
+          >
+            <span class="notifications-page__icon">
+              <i class="bi {{ notificationIcon(notification) }}"></i>
+            </span>
+            <span class="notifications-page__copy">
+              <span class="notifications-page__meta">
+                <span class="badge text-bg-light">{{ typeLabel(notification) }}</span>
+                <small>{{ notification.createdAt | date: 'medium' }}</small>
+                @if (!notification.read) {
+                  <span class="notifications-page__unread">Unread</span>
+                }
+              </span>
+              <strong>{{ notification.title }}</strong>
+              <span class="notifications-page__message">{{ notification.message }}</span>
+            </span>
+            <i class="bi bi-chevron-right notifications-page__chevron"></i>
+          </button>
+        }
+      </div>
+    }
+  </article>
+</div>

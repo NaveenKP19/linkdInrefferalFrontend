@@ -45,20 +45,73 @@
       aria-label="Notifications"
       matTooltip="Notifications"
       [matMenuTriggerFor]="notificationsMenu"
+      (click)="onNotificationsOpen()"
     >
       <i class="bi bi-bell"></i>
-      <span class="app-header__notification-dot"></span>
+      @if (notifications.unreadCount() > 0) {
+        <span class="app-header__notification-dot"></span>
+      }
     </button>
 
-    <mat-menu #notificationsMenu="matMenu" class="rl-menu">
-      <div class="app-header__menu-heading">
-        <strong>Notifications</strong>
-        <small>Recent activity</small>
+    <mat-menu #notificationsMenu="matMenu" class="rl-menu app-header__notifications-menu">
+      <div class="app-header__menu-heading app-header__menu-heading--row">
+        <div>
+          <strong>Notifications</strong>
+          <small>
+            {{ notifications.unreadCount() }} unread
+          </small>
+        </div>
+        @if (notifications.unreadCount() > 0) {
+          <button
+            type="button"
+            class="btn btn-sm btn-link text-decoration-none"
+            (click)="notifications.markAllRead()"
+          >
+            Mark all read
+          </button>
+        }
       </div>
-      <div class="app-header__menu-empty">
-        <i class="bi bi-inbox"></i>
-        <span>No new notifications yet.</span>
-      </div>
+
+      @if (notifications.loading() && notifications.notifications().length === 0) {
+        <div class="app-header__menu-empty">
+          <span class="spinner-border spinner-border-sm" aria-hidden="true"></span>
+          <span>Loading notifications...</span>
+        </div>
+      } @else if (notifications.notifications().length === 0) {
+        <div class="app-header__menu-empty">
+          <i class="bi bi-inbox"></i>
+          <span>No new notifications yet.</span>
+        </div>
+      } @else {
+        <div class="app-header__notification-list">
+          @for (notification of notifications.latest(); track notification.id) {
+            <button
+              type="button"
+              mat-menu-item
+              class="app-header__notification-item"
+              [class.app-header__notification-item--unread]="!notification.read"
+              (click)="openNotification(notification)"
+            >
+              <span class="app-header__notification-icon">
+                <i class="bi {{ notificationIcon(notification) }}"></i>
+              </span>
+              <span class="app-header__notification-copy">
+                <strong>{{ notification.title }}</strong>
+                <span>{{ notification.message }}</span>
+                <small>{{ notification.createdAt | date: 'short' }}</small>
+              </span>
+              @if (!notification.read) {
+                <span class="app-header__notification-unread"></span>
+              }
+            </button>
+          }
+        </div>
+
+        <a mat-menu-item routerLink="/notifications" class="app-header__notification-all">
+          <i class="bi bi-arrow-right-circle me-2"></i>
+          View all notifications
+        </a>
+      }
     </mat-menu>
 
     <button

@@ -11,6 +11,8 @@ const PUBLIC_AUTH_PATHS = [
   `${AUTH_PATH}register`,
   `${AUTH_PATH}refresh`,
   `${AUTH_PATH}logout`,
+  `${AUTH_PATH}forgot-password`,
+  `${AUTH_PATH}reset-password`,
   `${AUTH_PATH}linkedin/callback`,
   `${AUTH_PATH}linkedin/exchange`,
   `${AUTH_PATH}linkedin/complete-registration`,

@@ -7,6 +7,7 @@ export interface UserAccount {
   location: string;
   linkedinProfileUrl: string;
   active: boolean;
+  passwordConfigured?: boolean;
   createdAt: string;
   updatedAt: string;
 }

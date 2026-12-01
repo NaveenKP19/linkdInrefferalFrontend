@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>ReferLink Detailed Project Documentation</title>
+<style>
+@page { size: A4; margin: 14mm 12mm; }
+* { box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.4pt; line-height: 1.34; color: #17202a; margin: 0; }
+.cover { page-break-after: always; text-align: center; padding-top: 62mm; }
+.cover h1 { font-size: 34pt; margin: 0 0 10mm; color: #0b3d91; letter-spacing: 0.4pt; }
+.cover h2 { font-size: 16pt; margin: 0 0 14mm; color: #34495e; font-weight: 500; }
+.cover .meta { margin-top: 28mm; font-size: 11pt; line-height: 1.8; }
+.cover .rule { width: 70mm; height: 3px; background: #0b3d91; margin: 0 auto 12mm; }
+h2.section { font-size: 16pt; color: #0b3d91; border-bottom: 2px solid #d6e4ff; padding-bottom: 2mm; margin-top: 10mm; margin-bottom: 4mm; page-break-after: avoid; }
+h3 { font-size: 11.5pt; color: #1f4e79; margin-top: 6mm; margin-bottom: 2mm; page-break-after: avoid; }
+h4 { font-size: 10pt; color: #2c3e50; margin-top: 4mm; margin-bottom: 1.5mm; page-break-after: avoid; }
+p { margin: 0 0 2.5mm; text-align: justify; }
+ul, ol { margin: 1mm 0 3mm 6mm; padding: 0; }
+li { margin: 0 0 1.2mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.4pt; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+th, td { border: 1px solid #b8c7dd; padding: 1.5mm 2mm; vertical-align: top; text-align: left; }
+th { background: #eaf1fb; color: #17365d; font-weight: 700; }
+tbody tr:nth-child(even) { background: #f8faff; }
+code { font-family: Consolas, "Courier New", monospace; font-size: 8pt; background: #f2f4f7; padding: 0 1px; }
+.callout { border-left: 4px solid #0b3d91; background: #f3f7ff; padding: 3mm 4mm; margin: 3mm 0; }
+.note { border-left: 4px solid #c87f0a; background: #fff9ec; padding: 3mm 4mm; margin: 3mm 0; }
+.new-page { page-break-before: always; }
+.small { font-size: 8.2pt; color: #566573; }
+.tag { display: inline-block; background: #eaf1fb; color: #17365d; border: 1px solid #b8c7dd; border-radius: 3px; padding: 0.4mm 1.5mm; margin: 0 1mm 1mm 0; font-size: 8pt; }
+.box { border: 1px solid #b8c7dd; border-radius: 4px; padding: 3mm; margin: 2mm 0; background: #fbfdff; }
+.kpi { font-weight: 700; color: #0b3d91; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>ReferLink</h1>
+  <div class="rule"></div>
+  <h2>Detailed Project Documentation</h2>
+  <div>Implementation, modules, libraries, methods, deployment, fixes, testing, and resume points</div>
+  <div class="meta">
+    <div><strong>Prepared for:</strong> Naveen Pathak</div>
+    <div><strong>Project:</strong> ReferLink referral and opportunity platform</div>
+    <div><strong>Date:</strong> 26 November 2026</div>
+    <div><strong>Location:</strong> C:\Projects\MyProject\linkdlnrefferal</div>
+  </div>
+  <div class="small" style="margin-top:25mm;">This document contains no secrets, tokens, passwords, client secrets, or authorization codes.</div>
+</div>
+
+<h2 class="section">1. Executive Summary</h2>
+<p>ReferLink is a full-stack web application built to manage professional connections, outreach, opportunities, referral requests, job applications, campaigns, message templates, follow-ups, analytics, user profiles, settings, and secure authentication. The product uses an Angular single-page application hosted on Netlify and a Spring Boot REST API hosted on Render with PostgreSQL. The most recent phase added secure LinkedIn Sign In using LinkedIn OpenID Connect, unified current-user/profile data across the frontend, fixed several runtime defects, and verified production routing and health.</p>
+
+<div class="callout">
+  <p><strong>Core outcome:</strong> The project now has email/password authentication, JWT session handling, protected Angular routes, REST-backed feature pages, LinkedIn OIDC login and account linking, centralized profile/avatar state, Flyway-managed database schema, API documentation, automated tests, and deployed frontend/backend environments.</p>
+</div>
+
+<p>The work was done in two repositories: the Angular frontend and the Spring Boot backend. The frontend repository is clean at commit <code>66492e9 Linkdln Authentication and login is added</code>. The backend source contains the full Spring Boot application under <code>C:\Projects\MyProject\linkdlnrefferal\backend\linkdlnrefferal</code>.</p>
+
+<h3>1.1 What was completed</h3>
+<table>
+<thead><tr><th>Area</th><th>Completed work</th><th>Why it matters</th></tr></thead>
+<tbody>
+<tr><td>Frontend foundation</td><td>Angular standalone application, routes, layouts, feature pages, dialogs, shared components, services, guards, interceptors, models, validators, signals, and reactive forms.</td><td>Creates a responsive UI for managing referral workflow data.</td></tr>
+<tr><td>Backend foundation</td><td>Spring Boot REST controllers, services, DTOs, entities, repositories, mappers, security, exception handling, OpenAPI, Flyway migrations, and JWT authentication.</td><td>Provides a structured, secure API with persistent data.</td></tr>
+<tr><td>LinkedIn OIDC</td><td>Sign-in, account linking, callback handling, state/nonce handling, ID token validation, userinfo mapping, account conflict handling, status, and disconnect.</td><td>Lets users authenticate with LinkedIn without storing LinkedIn passwords or scraping data.</td></tr>
+<tr><td>Data consistency</td><td>Centralized <code>CurrentUserService</code>, profile/avatar priority logic, version guards, fallback avatars, and session/profile update bridging.</td><td>Prevents stale or inconsistent names, emails, and profile pictures across UI screens.</td></tr>
+<tr><td>Deployment</td><td>Netlify SPA build/rewrite, Render backend service, environment variables, PostgreSQL, CORS, health endpoint, Docker JDK 21 build.</td><td>Makes the application usable outside localhost.</td></tr>
+<tr><td>Verification</td><td>26 backend tests, 16 frontend tests, production health checks, OAuth start/callback checks, Netlify callback route check.</td><td>Confirms the major flows compile, test, and respond correctly.</td></tr>
+</tbody>
+</table>
+
+<h2 class="section">2. Objective, Scope, and Product Boundaries</h2>
+<p>The objective was to build a referral-management platform where users can organize their network, track outreach and opportunities, manage referral requests, and sign in securely. The LinkedIn-related work was deliberately limited to standards-based authentication and profile identity permitted by the user's consent.</p>
+
+<h3>2.1 Allowed implementation scope</h3>
+<ul>
+  <li>LinkedIn Sign In using OpenID Connect with scopes <code>openid</code>, <code>profile</code>, and <code>email</code>.</li>
+  <li>Permitted claims: subject, name, given name, family name, picture, locale, optional email, and optional email verification.</li>
+  <li>Account linking for authenticated users and sign-in/registration for new users.</li>
+  <li>Displaying connected status, name, email, and picture with user consent.</li>
+</ul>
+
+<h3>2.2 Explicitly excluded work</h3>
+<ul>
+  <li>No LinkedIn automation, scraping, auto invites, auto messages, fake activity, or unauthorized data collection.</li>
+  <li>No collection of connections, messages, activity feed, followers, or full network graph using the current scopes.</li>
+  <li>No password capture for LinkedIn; all LinkedIn authentication remains on LinkedIn's domain.</li>
+  <li>The consent-based referral ledger MVP was discussed but deferred and not started.</li>
+</ul>
+
+<div class="note">
+  <p><strong>Security constraint:</strong> No secrets, tokens, auth codes, JWTs, DB passwords, or client secrets are included in this document. Any secret previously pasted into chat should be rotated.</p>
+</div>
+
+<h2 class="section">3. High-Level Architecture</h2>
+<p>The architecture separates presentation, API, persistence, and identity. The browser talks to the Angular SPA served by Netlify. The SPA calls the Spring Boot API on Render using bearer tokens. The API persists data in PostgreSQL using JPA entities and Flyway migrations. LinkedIn is used only for OIDC authorization and permitted profile claims.</p>
+
+<div class="box">
+  <p><strong>Browser</strong> → <strong>Netlify Angular SPA</strong> → <strong>Render Spring Boot API</strong> → <strong>PostgreSQL</strong></p>
+  <p><strong>Browser</strong> → <strong>LinkedIn authorization page</strong> → <strong>Backend callback</strong> → <strong>Frontend callback route</strong> → <strong>Dashboard</strong></p>
+</div>
+
+<table>
+<thead><tr><th>Layer</th><th>Technology</th><th>Host / location</th><th>Responsibility</th></tr></thead>
+<tbody>
+<tr><td>Presentation</td><td>Angular 21, TypeScript, RxJS, Angular Material, Bootstrap, Bootstrap Icons</td><td>Netlify</td><td>UI, forms, routes, guards, session storage, API calls</td></tr>
+<tr><td>API</td><td>Spring Boot 4.1.2, Java 21, Spring MVC, Spring Security</td><td>Render</td><td>REST endpoints, validation, auth, OAuth, business logic</td></tr>
+<tr><td>Data</td><td>PostgreSQL, JPA/Hibernate, Flyway</td><td>Render database / local PostgreSQL</td><td>Persistent schema and application data</td></tr>
+<tr><td>Identity</td><td>JWT, BCrypt, LinkedIn OpenID Connect, JWKS</td><td>Backend + LinkedIn</td><td>Login, authorization, token validation, account linking</td></tr>
+<tr><td>Docs / health</td><td>springdoc-openapi, Actuator</td><td>Backend</td><td>Swagger API docs and health monitoring</td></tr>
+</tbody>
+</table>
+
+<h2 class="section">4. Technology Stack and Why Each Was Used</h2>
+
+<h3>4.1 Frontend libraries</h3>
+<table>
+<thead><tr><th>Library / package</th><th>Version in package.json</th><th>Why it was used</th></tr></thead>
+<tbody>
+<tr><td><code>@angular/core</code>, <code>@angular/common</code>, <code>@angular/compiler</code>, <code>@angular/platform-browser</code></td><td>^21.2.0</td><td>Core Angular runtime, dependency injection, signals, lifecycle hooks, common directives, AOT compilation, and browser bootstrapping.</td></tr>
+<tr><td><code>@angular/router</code></td><td>^21.2.0</td><td>Lazy-loaded standalone routes, route guards, titles, redirects, callback routes, and wildcard not-found handling.</td></tr>
+<tr><td><code>@angular/forms</code></td><td>^21.2.0</td><td>Reactive forms for login, register, profile, dialogs, email completion, and validation.</td></tr>
+<tr><td><code>@angular/material</code>, <code>@angular/cdk</code></td><td>^21.2.14</td><td>Dialogs, menus, tooltips, tables, sorting, pagination, tabs, form fields, selects, and progress spinners.</td></tr>
+<tr><td><code>bootstrap</code></td><td>^5.3.9</td><td>Layout grid, buttons, cards, form controls, validation styles, spacing, and responsive UI classes.</td></tr>
+<tr><td><code>bootstrap-icons</code></td><td>^1.13.2</td><td>Consistent iconography, including the LinkedIn button icon.</td></tr>
+<tr><td><code>rxjs</code></td><td>~7.8.0</td><td>HTTP observables, operator pipelines, error handling, deduplication, <code>forkJoin</code>, <code>switchMap</code>, <code>tap</code>, <code>catchError</code>, <code>finalize</code>, and signal conversion.</td></tr>
+<tr><td><code>typescript</code></td><td>~5.9.2</td><td>Strict typing, interfaces, DTO models, safer refactoring, and Angular strict templates.</td></tr>
+<tr><td><code>tslib</code></td><td>^2.3.0</td><td>Shared TypeScript helper runtime because <code>importHelpers</code> is enabled.</td></tr>
+<tr><td><code>@angular/build</code>, <code>@angular/cli</code>, <code>@angular/compiler-cli</code></td><td>^21.2.30 / ^21.2.0</td><td>Building, serving, testing, production optimization, environment replacement, and output hashing.</td></tr>
+<tr><td><code>vitest</code>, <code>jsdom</code></td><td>^4.0.8 / ^28.0.0</td><td>Fast unit tests for services, guards, interceptor, and root component in a simulated DOM.</td></tr>
+<tr><td><code>prettier</code></td><td>^3.8.1</td><td>Consistent code formatting.</td></tr>
+<tr><td><code>@ionic/angular</code>, <code>ionicons</code></td><td>declared</td><td>Installed but not used in current source; can be removed in a cleanup pass.</td></tr>
+</tbody>
+</table>
+
+<h3>4.2 Backend libraries</h3>
+<table>
+<thead><tr><th>Library / dependency</th><th>Version / scope</th><th>Why it was used</th></tr></thead>
+<tbody>
+<tr><td>Spring Boot Starter Parent</td><td>4.1.2</td><td>Manages dependency versions and production-ready application conventions.</td></tr>
+<tr><td>Java 21</td><td>release 21</td><td>Modern Java runtime and compiler target; used in Maven and Docker.</td></tr>
+<tr><td><code>spring-boot-starter-webmvc</code></td><td>managed</td><td>REST controllers, request mapping, JSON responses, and MVC infrastructure.</td></tr>
+<tr><td><code>spring-boot-starter-security</code></td><td>managed</td><td>Filter chain, stateless authentication, CORS integration, and protected endpoints.</td></tr>
+<tr><td><code>spring-boot-starter-data-jpa</code></td><td>managed</td><td>Entity mappings, repositories, Hibernate, and transaction-backed persistence.</td></tr>
+<tr><td><code>spring-boot-starter-validation</code></td><td>managed</td><td>Jakarta validation annotations on request DTOs.</td></tr>
+<tr><td><code>spring-boot-starter-actuator</code></td><td>managed</td><td>Health endpoint used by Render and live verification.</td></tr>
+<tr><td><code>postgresql</code></td><td>runtime</td><td>JDBC driver for PostgreSQL.</td></tr>
+<tr><td><code>spring-boot-starter-flyway</code>, <code>flyway-database-postgresql</code></td><td>managed</td><td>Versioned, repeatable database migrations.</td></tr>
+<tr><td><code>springdoc-openapi-starter-webmvc-ui</code></td><td>3.2.0</td><td>OpenAPI JSON and Swagger UI for API documentation/testing.</td></tr>
+<tr><td><code>jjwt-api</code>, <code>jjwt-impl</code>, <code>jjwt-jackson</code></td><td>0.12.6</td><td>JWT generation/parsing for access and refresh tokens.</td></tr>
+<tr><td><code>lombok</code></td><td>1.18.44, optional</td><td>Reduces boilerplate for DTOs/entities through getters, setters, builders, and constructors.</td></tr>
+<tr><td><code>h2</code></td><td>test</td><td>In-memory PostgreSQL-compatible database for tests.</td></tr>
+<tr><td>Boot test starters</td><td>test</td><td>Unit and integration-style tests for services, security, Flyway, validation, and context loading.</td></tr>
+<tr><td>Google Gmail / Google Auth libraries</td><td>declared</td><td>Present in Maven but not used by current source; cleanup candidate.</td></tr>
+<tr><td><code>spring-boot-starter-data-jdbc</code></td><td>declared</td><td>Present but source primarily uses JPA; cleanup candidate.</td></tr>
+</tbody>
+</table>
+
+<h2 class="section">5. Frontend Modules and Their Purpose</h2>
+
+<h3>5.1 Bootstrap and application configuration</h3>
+<table>
+<thead><tr><th>File / module</th><th>What it does</th><th>Why it was used</th></tr></thead>
+<tbody>
+<tr><td><code>src/main.ts</code></td><td>Bootstraps the standalone <code>App</code> component with <code>appConfig</code>.</td><td>Entry point for Angular application startup.</td></tr>
+<tr><td><code>src/app/app.ts</code>, <code>app.html</code></td><td>Root component rendering <code>&lt;router-outlet /&gt;</code>.</td><td>Hosts all routed pages.</td></tr>
+<tr><td><code>src/app/app.config.ts</code></td><td>Provides router, browser error listeners, and HTTP client with <code>authInterceptor</code>.</td><td>Central application provider setup.</td></tr>
+<tr><td><code>src/app/app.routes.ts</code></td><td>Defines public auth routes, protected feature routes, LinkedIn callback aliases, and wildcard route.</td><td>Controls navigation, lazy loading, titles, and authorization boundaries.</td></tr>
+<tr><td><code>angular.json</code></td><td>Defines build, serve, test, styles, assets, budgets, environment replacement, and output hashing.</td><td>Standard Angular CLI build configuration for local and Netlify builds.</td></tr>
+<tr><td><code>netlify.toml</code></td><td>Build command <code>npx ng build --configuration production</code>, publish <code>dist/frontend/browser</code>, SPA rewrite <code>/*</code> to <code>/index.html</code>.</td><td>Deploys the SPA and allows deep links such as the LinkedIn callback route to work after refresh.</td></tr>
+</tbody>
+</table>
+
+<h3>5.2 Route structure</h3>
+<table>
+<thead><tr><th>Route group</th><th>Routes</th><th>Guard / layout</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>LinkedIn callback</td><td><code>/linkedin/callback</code>, <code>/auth/linkedin/callback</code></td><td><code>linkedInCallbackGuard</code></td><td>Handles OAuth code exchange, email-required state, and error states.</td></tr>
+<tr><td>Public auth</td><td><code>/login</code>, <code>/register</code>, <code>/forgot-password</code>, <code>/reset-password</code></td><td><code>guestGuard</code>, <code>AuthLayoutComponent</code></td><td>Login, registration, password UI, and LinkedIn button entry points.</td></tr>
+<tr><td>Protected app</td><td><code>/dashboard</code>, <code>/profile</code>, <code>/connections</code>, <code>/outreach</code>, <code>/opportunities</code>, <code>/referrals</code>, <code>/applications</code>, <code>/campaigns</code>, <code>/templates</code>, <code>/follow-ups</code>, <code>/analytics</code>, <code>/settings</code>, <code>/help</code>, <code>/users</code></td><td><code>authGuard</code>, <code>MainLayoutComponent</code></td><td>Main authenticated product modules.</td></tr>
+<tr><td>Fallback</td><td><code>**</code></td><td>None</td><td>Shows not-found page.</td></tr>
+</tbody>
+</table>
+
+<h3>5.3 Core services</h3>
+<table>
+<thead><tr><th>Service</th><th>Methods / behavior</th><th>Why it was used</th></tr></thead>
+<tbody>
+<tr><td><code>AuthService</code></td><td><code>login</code>, <code>register</code>, <code>saveSession</code>, <code>refreshSession</code>, <code>logout</code>, <code>loadCurrentUser</code>, <code>updateUser</code>, <code>clearSession</code>; exposes token/user signals.</td><td>Single place for session state and auth actions.</td></tr>
+<tr><td><code>TokenStorageService</code></td><td><code>saveSession</code>, <code>updateTokens</code>, <code>updateUser</code>, <code>clearSession</code>, <code>restoreSession</code>, <code>persist</code>.</td><td>Persists sessions in localStorage for remember-me or sessionStorage otherwise.</td></tr>
+<tr><td><code>AuthApiService</code></td><td><code>login</code>, <code>register</code>, <code>refresh</code>, <code>logout</code>, <code>me</code>.</td><td>Thin HTTP layer for backend auth endpoints.</td></tr>
+<tr><td><code>AuthRefreshClient</code></td><td>Creates an <code>HttpClient</code> using <code>HttpBackend</code> and deduplicates refresh calls.</td><td>Avoids interceptor recursion during token refresh.</td></tr>
+<tr><td><code>LinkedInOAuthApiService</code></td><td><code>startPublicSignIn</code>, <code>startLink</code>, <code>exchange</code>, <code>completeRegistration</code>, <code>status</code>, <code>disconnect</code>.</td><td>Encapsulates LinkedIn OAuth API calls and full-page redirects.</td></tr>
+<tr><td><code>CurrentUserService</code></td><td><code>ensureLoaded</code>, <code>refresh</code>, <code>refreshLinkedInStatus</code>, <code>setLinkedInStatus</code>, <code>clearLinkedInStatus</code>, <code>setLinkedInError</code>, <code>clear</code>.</td><td>Central source for display name, email, LinkedIn status, and avatar across the UI.</td></tr>
+<tr><td><code>ProfilesApiService</code></td><td><code>ensureLoaded</code>, <code>load</code>, <code>reset</code>, <code>update</code>, <code>uploadFile</code>, <code>viewFile</code>, <code>downloadFile</code>, <code>loadFileMetadata</code>, <code>refreshAvatarPreview</code>.</td><td>Manages professional profile data and avatar/resume files with version guards and blob URL cleanup.</td></tr>
+<tr><td><code>ApiResourceService</code></td><td>Generic <code>load</code>, <code>get</code>, <code>add</code>, <code>update</code>, <code>remove</code>, plus protected helpers.</td><td>Removes repeated CRUD HTTP code for feature services.</td></tr>
+<tr><td><code>SettingsService</code></td><td><code>load</code>, setters, <code>reset</code>, optimistic <code>patch</code>, theme/compact DOM effects.</td><td>Centralizes user preference state and applies UI preferences.</td></tr>
+<tr><td><code>LayoutService</code></td><td>Sidebar collapse and mobile drawer signals.</td><td>Shares layout state between header/sidebar/main layout.</td></tr>
+</tbody>
+</table>
+
+<h3>5.4 Guards and interceptor</h3>
+<table>
+<thead><tr><th>File</th><th>What it does</th><th>Why it was used</th></tr></thead>
+<tbody>
+<tr><td><code>auth.guard.ts</code></td><td><code>authGuard</code> redirects unauthenticated users to login with <code>returnUrl</code>; <code>guestGuard</code> redirects authenticated users away from login/register.</td><td>Protects private pages and prevents duplicate login flows.</td></tr>
+<tr><td><code>linkedin-callback.guard.ts</code></td><td>Reads <code>code</code>, <code>error</code>, <code>email_required</code>; exchanges code; saves session; loads user/status; redirects to dashboard.</td><td>Finishes OAuth before the callback page renders, avoiding duplicate exchange logic.</td></tr>
+<tr><td><code>auth.interceptor.ts</code></td><td>Attaches <code>Authorization: Bearer &lt;token&gt;</code>; skips public auth paths; refreshes on 401; retries request; clears session on failure.</td><td>Keeps protected API access secure and handles expired access tokens automatically.</td></tr>
+</tbody>
+</table>
+
+<h3>5.5 UI components and feature modules</h3>
+<p>The shared component library includes header, sidebar, user avatar, page header, loading spinner, empty state, status badge, stat card, search/filter component, placeholder page, line chart, doughnut chart, and confirmation dialog. These were built to avoid duplicating interface patterns across pages.</p>
+
+<p>Feature pages include dashboard, profile, connections, outreach, opportunities, referrals, applications, campaigns, templates, follow-ups, analytics, settings, help, and users. Most feature areas also include form/view dialogs built with Angular Material and reactive forms. The connections and outreach pages include LinkedIn-specific navigation/status UI, but no LinkedIn automation.</p>
+
+<h2 class="section">6. Backend Modules and Their Purpose</h2>
+
+<h3>6.1 Application entry and build</h3>
+<table>
+<thead><tr><th>Path</th><th>What it does</th><th>Why it was used</th></tr></thead>
+<tbody>
+<tr><td><code>LinkdlnrefferalApplication.java</code></td><td><code>@SpringBootApplication</code> and <code>main()</code>.</td><td>Bootstraps the Spring Boot service.</td></tr>
+<tr><td><code>pom.xml</code></td><td>Defines Java 21, Spring Boot 4.1.2, dependencies, plugins, and test setup.</td><td>Maven build source of truth.</td></tr>
+<tr><td><code>Dockerfile</code></td><td>Builds with Maven/JDK 21 and runs the jar on JDK 21 JRE, exposing port 8080.</td><td>Container runtime for Render deployment.</td></tr>
+</tbody>
+</table>
+
+<h3>6.2 Controller modules</h3>
+<p>All main REST endpoints are under <code>/api/v1</code>. Controllers translate HTTP requests into service calls and return DTO responses.</p>
+<table>
+<thead><tr><th>Controller</th><th>Base path / purpose</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><code>AuthController</code></td><td><code>/auth/register</code>, <code>/auth/login</code>, <code>/auth/refresh</code>, <code>/auth/logout</code>, <code>/auth/me</code>.</td><td>Implemented</td></tr>
+<tr><td><code>LinkedInOAuthController</code></td><td><code>/auth/linkedin</code>, <code>/link</code>, <code>/callback</code>, <code>/exchange</code>, <code>/complete-registration</code>, <code>/status</code>, <code>/disconnect</code>.</td><td>Implemented</td></tr>
+<tr><td><code>UserAccountController</code></td><td><code>/users</code> CRUD/deactivate operations.</td><td>Implemented</td></tr>
+<tr><td><code>AnalyticsController</code></td><td>Dashboard, summary, outreach summary, activity, status distribution, company insights, funnel, recent referrals, follow-ups.</td><td>Implemented</td></tr>
+<tr><td><code>CampaignController</code></td><td>Campaign CRUD, status patch, metrics patch.</td><td>Implemented</td></tr>
+<tr><td><code>ConnectionController</code></td><td>Connection CRUD.</td><td>Implemented</td></tr>
+<tr><td><code>FollowUpController</code></td><td>Follow-up CRUD, complete, reopen.</td><td>Implemented</td></tr>
+<tr><td><code>JobApplicationController</code></td><td>Application CRUD and status patch.</td><td>Implemented</td></tr>
+<tr><td><code>MessageTemplateController</code></td><td>Template CRUD and favorite patch.</td><td>Implemented</td></tr>
+<tr><td><code>OpportunityController</code></td><td>Opportunity CRUD and archive patch.</td><td>Implemented</td></tr>
+<tr><td><code>OutreachController</code></td><td>Outreach CRUD and invite/accepted/declined/contacted patches.</td><td>Implemented</td></tr>
+<tr><td><code>ProfileController</code></td><td>Profile read/update and avatar/resume upload, content, download, delete.</td><td>Implemented</td></tr>
+<tr><td><code>ReferralRequestController</code></td><td>Referral request CRUD and status patch.</td><td>Implemented</td></tr>
+<tr><td><code>SettingsController</code></td><td>Settings get, put, patch, reset.</td><td>Implemented</td></tr>
+<tr><td><code>ContactController</code>, <code>JobOpportunityController</code>, <code>SearchCriteriaController</code>, <code>TargetCompanyController</code></td><td>Reserved modules.</td><td>Stubs / empty</td></tr>
+</tbody>
+</table>
+
+<h3>6.3 Service and implementation modules</h3>
+<p>The backend uses service interfaces in <code>service</code> and implementations in <code>service.impl</code>. This separates API-facing controllers from business logic and makes unit testing easier. <code>OwnedCrudService</code> provides a generic contract for user-owned CRUD resources.</p>
+<table>
+<thead><tr><th>Service group</th><th>Examples</th><th>Why it was used</th></tr></thead>
+<tbody>
+<tr><td>Authentication</td><td><code>AuthServiceImpl</code></td><td>Registration, login, refresh token rotation, logout, current user, token issuance.</td></tr>
+<tr><td>LinkedIn OAuth</td><td><code>LinkedInOAuthServiceImpl</code></td><td>OAuth URL building, callback processing, token exchange, registration completion, status, disconnect.</td></tr>
+<tr><td>Core referral workflow</td><td><code>ConnectionServiceImpl</code>, <code>OpportunityServiceImpl</code>, <code>ReferralRequestServiceImpl</code>, <code>OutreachServiceImpl</code>, <code>CampaignServiceImpl</code></td><td>Implements the main product modules with user-owned data.</td></tr>
+<tr><td>Profile and account</td><td><code>ProfileServiceImpl</code>, <code>UserAccountServiceImpl</code>, <code>UserProfileServiceImpl</code>, <code>UserSettingsServiceImpl</code></td><td>Manages user/profile/settings data.</td></tr>
+<tr><td>Analytics and logs</td><td><code>AnalyticsServiceImpl</code>, <code>ActivityLogServiceImpl</code>, <code>EmailHistoryServiceImpl</code></td><td>Derives dashboard/statistics and records activity.</td></tr>
+<tr><td>Stub services</td><td><code>ContactServiceImpl</code>, <code>JobOpportunityServiceImpl</code>, <code>SearchCriteriaServiceImpl</code>, <code>TargetCompanyServiceImpl</code></td><td>Reserved for future modules; currently empty.</td></tr>
+</tbody>
+</table>
+
+<h3>6.4 Entity, repository, DTO, mapper, and exception layers</h3>
+<ul>
+  <li><strong>Entities:</strong> <code>UserAccount</code>, <code>RefreshToken</code>, <code>Connection</code>, <code>Opportunity</code>, <code>ReferralRequest</code>, <code>JobApplication</code>, <code>Campaign</code>, <code>MessageTemplate</code>, <code>FollowUp</code>, <code>UserPreference</code>, <code>UserProfile</code>, <code>ProfileFile</code>, <code>OutreachMessage</code>, <code>LinkedInOAuthState</code>, <code>LinkedInAuthCode</code>, and <code>LinkedInAccountConnection</code>.</li>
+  <li><strong>Repositories:</strong> Spring Data JPA repositories provide typed access to persisted entities. Custom JPQL update methods consume one-time OAuth state and auth codes atomically.</li>
+  <li><strong>DTOs:</strong> Request DTOs validate incoming JSON; response DTOs shape outgoing JSON and prevent direct entity exposure.</li>
+  <li><strong>Mappers:</strong> Convert entities to response DTOs and keep controller responses stable.</li>
+  <li><strong>Exceptions:</strong> <code>BadRequestException</code>, <code>DuplicateResourceException</code>, <code>ResourceNotFoundException</code>, and <code>UnauthorizedException</code> are mapped by <code>GlobalExceptionHandler</code> into consistent JSON errors.</li>
+  <li><strong>Utilities:</strong> <code>ValueUtils.clean</code> and <code>cleanList</code> normalize optional values.</li>
+</ul>
+
+<h2 class="section">7. Authentication Implementation</h2>
+
+<h3>7.1 Email/password auth</h3>
+<table>
+<thead><tr><th>Method</th><th>Endpoint / behavior</th><th>Why it was used</th></tr></thead>
+<tbody>
+<tr><td><code>AuthServiceImpl.register</code></td><td>Normalizes email, rejects duplicate email, BCrypt-hashes password, saves active user, issues tokens.</td><td>Creates a standard account without relying on LinkedIn.</td></tr>
+<tr><td><code>AuthServiceImpl.login</code></td><td>Finds active user by email and checks BCrypt password.</td><td>Authenticates with password securely.</td></tr>
+<tr><td><code>AuthServiceImpl.refresh</code></td><td>Hashes submitted refresh token with SHA-256, checks revocation/expiry, revokes old token, issues new pair.</td><td>Rotates refresh tokens to reduce replay risk.</td></tr>
+<tr><td><code>AuthServiceImpl.logout</code></td><td>Hashes and revokes the stored refresh token.</td><td>Invalidates persisted session on logout.</td></tr>
+<tr><td><code>AuthServiceImpl.issueTokens</code></td><td>Creates JWT access/refresh tokens, stores hashed refresh token, builds <code>AuthResponse</code>.</td><td>Central token issuance for password and LinkedIn login.</td></tr>
+<tr><td><code>JwtService.generateAccessToken</code></td><td>Creates short-lived access JWT with <code>type=access</code>.</td><td>Authorizes API calls.</td></tr>
+<tr><td><code>JwtService.generateRefreshToken</code></td><td>Creates long-lived refresh JWT with <code>type=refresh</code>.</td><td>Allows silent session renewal.</td></tr>
+<tr><td><code>JwtService.parseToken</code></td><td>Validates signature/expiry and rejects invalid tokens.</td><td>Prevents forged or expired token use.</td></tr>
+<tr><td><code>JwtAuthenticationFilter</code></td><td>Reads bearer token, rejects refresh tokens on protected calls, loads user, sets security context.</td><td>Implements stateless authentication for REST APIs.</td></tr>
+</tbody>
+</table>
+
+<h3>7.2 Frontend session handling</h3>
+<p><code>TokenStorageService</code> stores the session under <code>referlink.auth.session</code>. Remember-me sessions go to <code>localStorage</code>; normal sessions go to <code>sessionStorage</code>. The interceptor attaches the access token to protected calls. On a 401, it calls <code>AuthRefreshClient.refresh()</code>, updates tokens, and retries the original request. If refresh fails, it clears the session.</p>
+
+<h3>7.3 Guards</h3>
+<p><code>authGuard</code> blocks unauthenticated access to protected pages and preserves <code>returnUrl</code>. <code>guestGuard</code> prevents logged-in users from visiting login/register pages. <code>linkedInCallbackGuard</code> is specialized for OAuth callback handling.</p>
+
+<h2 class="section">8. LinkedIn OIDC Implementation in Detail</h2>
+
+<h3>8.1 End-to-end flow</h3>
+<ol>
+  <li>User clicks <strong>Continue with LinkedIn</strong> on login or register, or <strong>Connect LinkedIn</strong> in Settings.</li>
+  <li>Frontend calls either <code>startPublicSignIn()</code> or <code>startLink()</code>.</li>
+  <li>Backend builds an authorization URL with <code>response_type=code</code>, client ID, redirect URI, scopes, state, and optional nonce.</li>
+  <li>Browser is redirected to LinkedIn. Passwords are never handled by ReferLink.</li>
+  <li>LinkedIn redirects to <code>/api/v1/auth/linkedin/callback</code> with <code>code</code> and <code>state</code>, or with an error.</li>
+  <li>Backend consumes and validates state, exchanges code at LinkedIn token endpoint, requires access token and ID token.</li>
+  <li>Backend validates ID token signature, issuer, audience, expiry, issued-at, subject, and nonce when applicable. It also calls userinfo and checks subject match.</li>
+  <li>Backend resolves or creates a ReferLink account, creates a one-time internal auth code, and redirects to the frontend callback route.</li>
+  <li>Frontend guard exchanges the one-time code for app JWTs, saves session, loads current user and LinkedIn status, then redirects to dashboard.</li>
+  <li>If LinkedIn email is not available/verified, frontend shows the email form and calls <code>completeRegistration</code>.</li>
+</ol>
+
+<h3>8.2 Backend LinkedIn methods and why they were used</h3>
+<table>
+<thead><tr><th>Method</th><th>What it does</th><th>Why it was used</th></tr></thead>
+<tbody>
+<tr><td><code>buildAuthorizationUrl</code></td><td>Applies in-memory IP rate limit, generates state/nonce, stores hashed state, builds LinkedIn authorization URL.</td><td>Prevents CSRF and basic abuse while starting OAuth securely.</td></tr>
+<tr><td><code>handleCallback</code></td><td>Consumes state, exchanges code, validates ID token/userinfo, resolves user, emits internal session/registration code, redirects frontend.</td><td>Completes OAuth safely and separates LinkedIn tokens from app tokens.</td></tr>
+<tr><td><code>exchangeAuthorizationCode</code></td><td>Posts form request to LinkedIn token endpoint using the same redirect URI.</td><td>Exchanges a short-lived LinkedIn authorization code for tokens.</td></tr>
+<tr><td><code>fetchUserInfo</code></td><td>Calls <code>https://api.linkedin.com/v2/userinfo</code> with bearer access token.</td><td>Retrieves permitted profile claims after OIDC validation.</td></tr>
+<tr><td><code>validateIdToken</code> via <code>LinkedInOidcTokenValidator</code></td><td>Uses discovery and JWKS to verify RS256 signature and claims.</td><td>Prevents accepting forged identity tokens.</td></tr>
+<tr><td><code>exchangeCode</code></td><td>Consumes one-time <code>SESSION</code> code and issues app JWTs.</td><td>Avoids sending LinkedIn tokens or ID token data through the frontend.</td></tr>
+<tr><td><code>completeRegistration</code></td><td>Consumes one-time <code>REGISTRATION</code> code, creates user/connection, issues app JWTs.</td><td>Handles new LinkedIn users when an email must be supplied by the user.</td></tr>
+<tr><td><code>resolveUser</code></td><td>Links by LinkedIn subject or verified email, detects conflicts, creates user when allowed.</td><td>Prevents account takeover and duplicate LinkedIn links.</td></tr>
+<tr><td><code>status</code></td><td>Returns current user's LinkedIn connection status/profile.</td><td>Supports dashboard/settings connected-state UI.</td></tr>
+<tr><td><code>disconnect</code></td><td>Deletes the stored LinkedIn connection.</td><td>Supports user-controlled account unlinking.</td></tr>
+<tr><td><code>frontendRedirect</code></td><td>Builds frontend callback URL using <code>app.frontend-url</code>.</td><td>Keeps frontend redirect configurable per environment.</td></tr>
+<tr><td><code>redact</code> diagnostics</td><td>Redacts sensitive OAuth values in logs.</td><td>Prevents secrets/codes/tokens from being logged.</td></tr>
+</tbody>
+</table>
+
+<h3>8.3 OIDC validation decisions</h3>
+<ul>
+  <li>Discovery endpoint: <code>https://www.linkedin.com/oauth/.well-known/openid-configuration</code>.</li>
+  <li>JWKS endpoint from discovery; keys cached for one hour; key lookup by <code>kid</code>.</li>
+  <li>Signature algorithm: RS256.</li>
+  <li>Issuer must be <code>https://www.linkedin.com/oauth</code>.</li>
+  <li>Audience must match the configured LinkedIn client ID.</li>
+  <li>Expiry and issued-at are checked with a 60-second tolerance.</li>
+  <li>Nonce is validated only when LinkedIn discovery says nonce is supported. LinkedIn's published <code>claims_supported</code> does not include <code>nonce</code>, so the authorization URL omits nonce and the database stores null safely.</li>
+  <li>Userinfo <code>sub</code> must equal ID token <code>sub</code>.</li>
+  <li>State and internal auth codes are stored hashed and consumed once.</li>
+</ul>
+
+<h3>8.4 Account conflict and registration behavior</h3>
+<table>
+<thead><tr><th>Scenario</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>LinkedIn subject already connected to another ReferLink user</td><td>Callback redirects with <code>error=account_conflict</code>.</td></tr>
+<tr><td>Current user already connected to another LinkedIn account</td><td>Callback redirects with <code>error=account_conflict</code>.</td></tr>
+<tr><td>LinkedIn email belongs to an existing account</td><td>Callback redirects with <code>error=account_conflict</code> and instructs user to sign in and connect from Settings.</td></tr>
+<tr><td>Missing or unverified LinkedIn email</td><td>Callback redirects with <code>email_required=true</code> and a registration code; frontend shows email form.</td></tr>
+<tr><td>Email already registered during completion</td><td>API returns 409 duplicate resource error.</td></tr>
+</tbody>
+</table>
+
+<h3>8.5 Redirect URI mismatch issue and fix</h3>
+<p>During production testing, LinkedIn showed: <strong>“Bummer, something went wrong. The redirect_uri does not match the registered value.”</strong> The generated authorization URL was structurally correct, but the callback URL registered in the LinkedIn Developer Portal did not exactly match the value sent by the backend.</p>
+<div class="callout">
+  <p><strong>Exact required redirect URL:</strong> <code>https://linkdln-referral-backend.onrender.com/api/v1/auth/linkedin/callback</code></p>
+  <p>It must match exactly in LinkedIn Developer Portal and Render <code>LINKEDIN_REDIRECT_URI</code>: HTTPS, absolute, no query string, no fragment, and no trailing slash mismatch.</p>
+</div>
+
+<h2 class="section">9. Current-User, Profile, and Avatar Refactor</h2>
+
+<h3>9.1 Problem</h3>
+<p>Before the refactor, different UI areas derived display names, emails, and avatars from different sources. This caused inconsistent UI when a user had both a ReferLink profile avatar and a LinkedIn picture, or when LinkedIn status loaded after account data. Some profile calls were also repeated and could overwrite newer state with stale responses.</p>
+
+<h3>9.2 Solution</h3>
+<p><code>CurrentUserService</code> became the shared source of truth. It combines account data, professional profile data, and LinkedIn status using signals and computed values.</p>
+<table>
+<thead><tr><th>Computed / method</th><th>Logic</th><th>Why it was used</th></tr></thead>
+<tbody>
+<tr><td><code>displayName</code></td><td>Account first/last name, else account email, else LinkedIn name/email, else <code>Guest User</code>.</td><td>Keeps names consistent everywhere.</td></tr>
+<tr><td><code>email</code></td><td>Account email, else LinkedIn email, else empty string.</td><td>Avoids conflicting email display.</td></tr>
+<tr><td><code>avatarUrl</code></td><td><code>profiles.avatarUrl()</code> first, then <code>linkedInStatus()?.pictureUrl</code>, else undefined.</td><td>Gives uploaded ReferLink avatar priority while still using LinkedIn picture as fallback.</td></tr>
+<tr><td><code>ensureLoaded</code></td><td>Loads profile and LinkedIn status once.</td><td>Prevents duplicate HTTP calls across components.</td></tr>
+<tr><td><code>refresh</code></td><td>Forces profile and status refresh.</td><td>Used after profile/avatar updates.</td></tr>
+<tr><td><code>setLinkedInStatus</code></td><td>Seeds status after OAuth callback.</td><td>Avoids unnecessary status reload immediately after login.</td></tr>
+<tr><td><code>clear</code></td><td>Clears LinkedIn state and resets profile service on logout.</td><td>Prevents one user's data leaking into another session.</td></tr>
+</tbody>
+</table>
+
+<h3>9.3 Supporting changes</h3>
+<ul>
+  <li><code>ProfilesApiService</code> no longer loads in its constructor; it uses <code>ensureLoaded()</code>.</li>
+  <li><code>load(force = false)</code>, <code>loaded</code>, <code>loadInFlight</code>, <code>loadVersion</code>, and <code>avatarVersion</code> prevent duplicate and stale responses.</li>
+  <li><code>reset()</code> clears profile state and revokes object URLs on logout.</li>
+  <li><code>URL.createObjectURL</code> is used for avatar/resume previews and revoked on replacement/destroy.</li>
+  <li><code>AuthService.saveSession</code> supports OAuth callback session persistence.</li>
+  <li><code>AuthService.updateUser</code> keeps header/profile name in sync after profile edits.</li>
+  <li><code>UserAvatarComponent</code> falls back to initials when an image fails to load.</li>
+  <li>Header, dashboard, profile, settings, main layout, and LinkedIn callback were wired to the new shared service.</li>
+</ul>
+
+<h2 class="section">10. Issues Diagnosed and Fixed</h2>
+<table>
+<thead><tr><th>Issue</th><th>Root cause</th><th>Fix and why</th></tr></thead>
+<tbody>
+<tr><td>Jackson 3 <code>JsonNode</code> conversion error</td><td>Spring Boot 4 / Jackson 3 <code>RestClient</code> JSON-tree path expected <code>tools.jackson.databind.JsonNode</code>.</td><td><code>LinkedInOidcTokenValidator</code> switched discovery/JWKS JSON tree handling to Jackson 3 mapper/JsonNode so OIDC discovery and JWKS parsing work.</td></tr>
+<tr><td>LinkedIn nonce handling</td><td>LinkedIn discovery does not advertise <code>nonce</code>, but database column was originally NOT NULL.</td><td>Added <code>supportsNonce()</code>, omit nonce when unsupported, added Flyway V15 to allow null nonce, and kept strict nonce validation when expected nonce exists.</td></tr>
+<tr><td>Userinfo locale deserialization</td><td>LinkedIn can return <code>locale</code> as an object such as <code>{"country":"US","language":"en"}</code>, but DTO field was <code>String</code>.</td><td>Changed <code>LinkedInUserInfo.locale</code> to <code>Object</code> and added regression tests for object locale and minimal profiles.</td></tr>
+<tr><td>Production “page not found” after LinkedIn</td><td>LinkedIn rejected authorization because the registered redirect URI did not match the backend redirect URI.</td><td>Registered exact Render backend callback URL in LinkedIn Developer Portal and aligned <code>LINKEDIN_REDIRECT_URI</code>.</td></tr>
+<tr><td>Netlify deep-link fallback</td><td>SPA callback URLs can return 404 on refresh without a rewrite.</td><td>Added <code>/*</code> to <code>/index.html</code> rewrite with status 200 in <code>netlify.toml</code>.</td></tr>
+<tr><td>Environment mixing</td><td>Local and production API URLs needed to differ.</td><td>Local <code>environment.ts</code> uses localhost:8080; production uses Render backend URL.</td></tr>
+<tr><td>Interceptor token leakage on public OAuth routes</td><td>Broad substring matching could attach or skip tokens inconsistently.</td><td>Explicit <code>PUBLIC_AUTH_PATHS</code>: exchange/complete-registration/callback public; status/link protected.</td></tr>
+<tr><td>Stale profile/avatar calls</td><td>Constructor loading and repeated component calls could race.</td><td>Added <code>ensureLoaded</code>, force-refresh, version guards, loading flags, and reset behavior.</td></tr>
+</tbody>
+</table>
+
+<h2 class="section">11. Deployment and Configuration</h2>
+
+<h3>11.1 Production URLs</h3>
+<table>
+<thead><tr><th>Item</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Frontend</td><td><code>https://linkdrefferal.netlify.app</code></td></tr>
+<tr><td>Backend</td><td><code>https://linkdln-referral-backend.onrender.com</code></td></tr>
+<tr><td>LinkedIn backend redirect URI</td><td><code>https://linkdln-referral-backend.onrender.com/api/v1/auth/linkedin/callback</code></td></tr>
+<tr><td>Frontend callback after backend redirect</td><td><code>https://linkdrefferal.netlify.app/auth/linkedin/callback</code></td></tr>
+<tr><td>Legacy callback alias</td><td><code>https://linkdrefferal.netlify.app/linkedin/callback</code></td></tr>
+<tr><td>Local frontend / backend</td><td><code>http://localhost:4200</code> / <code>http://localhost:8080</code></td></tr>
+</tbody>
+</table>
+
+<h3>11.2 Backend environment variables</h3>
+<table>
+<thead><tr><th>Variable</th><th>Purpose</th><th>Production note</th></tr></thead>
+<tbody>
+<tr><td><code>DB_URL</code></td><td>PostgreSQL JDBC URL.</td><td>Render database connection string.</td></tr>
+<tr><td><code>DB_USERNAME</code></td><td>Database user.</td><td>Set in Render.</td></tr>
+<tr><td><code>DB_PASSWORD</code></td><td>Database password.</td><td>Secret; rotate if exposed.</td></tr>
+<tr><td><code>JWT_SECRET</code></td><td>HMAC key for JWT signing.</td><td>Secret; must be strong and stable.</td></tr>
+<tr><td><code>JWT_ACCESS_TOKEN_EXPIRATION_MS</code></td><td>Access token lifetime.</td><td>Default 900000 ms.</td></tr>
+<tr><td><code>JWT_REFRESH_TOKEN_EXPIRATION_MS</code></td><td>Refresh token lifetime.</td><td>Default 604800000 ms.</td></tr>
+<tr><td><code>CORS_ALLOWED_ORIGINS</code></td><td>Allowed frontend origins.</td><td>Must include Netlify frontend URL.</td></tr>
+<tr><td><code>FRONTEND_URL</code></td><td>Base URL for OAuth redirects.</td><td>Production: Netlify frontend URL.</td></tr>
+<tr><td><code>LINKEDIN_CLIENT_ID</code></td><td>LinkedIn app client ID.</td><td>Public identifier for configured app.</td></tr>
+<tr><td><code>LINKEDIN_CLIENT_SECRET</code></td><td>LinkedIn app secret.</td><td>Secret; must match client ID.</td></tr>
+<tr><td><code>LINKEDIN_REDIRECT_URI</code></td><td>Callback URI used in authorization and token exchange.</td><td>Must exactly match LinkedIn Developer Portal.</td></tr>
+<tr><td><code>LINKEDIN_SCOPES</code></td><td>Requested scopes.</td><td>Default <code>openid,profile,email</code>.</td></tr>
+<tr><td><code>LINKEDIN_STATE_TTL_SECONDS</code></td><td>OAuth state lifetime.</td><td>Default 300 seconds.</td></tr>
+<tr><td><code>LINKEDIN_EXCHANGE_CODE_TTL_SECONDS</code></td><td>Internal auth code lifetime.</td><td>Default 600 seconds.</td></tr>
+<tr><td><code>PORT</code></td><td>Server port.</td><td>Render can override; app defaults to 8080.</td></tr>
+</tbody>
+</table>
+
+<h3>11.3 CORS</h3>
+<p><code>SecurityConfig</code> reads <code>app.cors.allowed-origins</code>, splits by comma, trims values, allows GET/POST/PUT/PATCH/DELETE/OPTIONS/HEAD, allows all headers, disables credentials, sets max age to 3600 seconds, and applies CORS to <code>/**</code>. Public endpoints include registration, login, refresh, logout, LinkedIn start/callback/exchange/complete-registration, Swagger/OpenAPI, and health. All other endpoints require authentication.</p>
+
+<h3>11.4 Docker and JDK</h3>
+<p>The backend Docker image builds with <code>maven:3.9-eclipse-temurin-21</code>, runs <code>./mvnw clean package -DskipTests</code>, copies the jar into an <code>eclipse-temurin:21-jre</code> runtime image, exposes port 8080, and starts with <code>java -jar app.jar</code>. Java 21 is required locally; earlier JDK 25 attempts were not used.</p>
+
+<h3>11.5 Live verification results</h3>
+<table>
+<thead><tr><th>Check</th><th>Result</th><th>Interpretation</th></tr></thead>
+<tbody>
+<tr><td>Backend health</td><td><code>GET /actuator/health</code> returned 200 with status UP.</td><td>Render backend is running.</td></tr>
+<tr><td>LinkedIn status unauthenticated</td><td><code>GET /api/v1/auth/linkedin/status</code> returned 401.</td><td>Endpoint exists and is protected.</td></tr>
+<tr><td>OAuth start</td><td><code>GET /api/v1/auth/linkedin</code> returned 302 to LinkedIn authorization URL.</td><td>Backend generates valid OAuth start redirect.</td></tr>
+<tr><td>Backend callback without params</td><td>Returned 302 to frontend callback with <code>error=invalid_callback</code>.</td><td>Callback endpoint exists and handles invalid requests.</td></tr>
+<tr><td>Netlify callback route</td><td><code>GET /auth/linkedin/callback?error=test</code> returned 200 HTML shell.</td><td>SPA fallback and Angular route serving work.</td></tr>
+<tr><td>LinkedIn authorization URL after fix</td><td>LinkedIn accepted URL when redirect URI registration matched.</td><td>Production redirect URI configuration was the issue.</td></tr>
+</tbody>
+</table>
+
+<h2 class="section">12. Database Schema and Flyway Migrations</h2>
+<p>Flyway is enabled and Hibernate uses <code>ddl-auto=validate</code>, meaning SQL migrations are the schema source of truth and entity mappings must match them. V14 created the LinkedIn OAuth tables; V15 relaxed the nonce column to allow null because LinkedIn does not advertise nonce support.</p>
+<table>
+<thead><tr><th>Migration</th><th>Schema object</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>V1</td><td><code>user_accounts</code></td><td>Application users and authentication fields.</td></tr>
+<tr><td>V2</td><td><code>refresh_tokens</code></td><td>Stored hashed refresh tokens.</td></tr>
+<tr><td>V3</td><td><code>connections</code></td><td>Network connection records.</td></tr>
+<tr><td>V4</td><td><code>opportunities</code></td><td>Job/referral opportunities.</td></tr>
+<tr><td>V5</td><td><code>referral_requests</code></td><td>Referral request workflow.</td></tr>
+<tr><td>V6</td><td><code>job_applications</code></td><td>Application tracking.</td></tr>
+<tr><td>V7</td><td><code>campaigns</code></td><td>Outreach campaign records.</td></tr>
+<tr><td>V8</td><td><code>message_templates</code></td><td>Reusable message templates.</td></tr>
+<tr><td>V9</td><td><code>follow_ups</code></td><td>Follow-up tasks.</td></tr>
+<tr><td>V10</td><td><code>user_preferences</code></td><td>User settings/preferences.</td></tr>
+<tr><td>V11</td><td><code>user_profiles</code></td><td>Professional profile details.</td></tr>
+<tr><td>V12</td><td><code>profile_files</code></td><td>Avatar/resume file metadata.</td></tr>
+<tr><td>V13</td><td><code>outreach_messages</code></td><td>Outreach history/messages.</td></tr>
+<tr><td>V14</td><td><code>linkedin_oauth_states</code>, <code>linkedin_auth_codes</code>, <code>linkedin_account_connections</code></td><td>OAuth state, one-time codes, and linked account data with unique constraints.</td></tr>
+<tr><td>V15</td><td>Alter <code>linkedin_oauth_states.nonce</code></td><td>Allows null nonce for providers that do not advertise nonce support.</td></tr>
+</tbody>
+</table>
+
+<h2 class="section">13. Testing and Verification</h2>
+
+<h3>13.1 Backend tests</h3>
+<p>Command used: <code>.\mvnw.cmd clean test</code>. Result: 26 tests, 0 failures, 0 errors, 0 skipped. Maven emits harmless 401 warnings from private Flyway/Redgate repository access attempts.</p>
+<table>
+<thead><tr><th>Test file</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr><td><code>LinkdlnrefferalApplicationTests</code></td><td>Spring application context loads.</td></tr>
+<tr><td><code>FlywayMigrationsTest</code></td><td>Confirms migration version count including V15.</td></tr>
+<tr><td><code>JwtServiceTest</code></td><td>Access/refresh token generation and parsing.</td></tr>
+<tr><td><code>LinkedInOidcTokenValidatorTest</code></td><td>OIDC validation and nonce mismatch rejection.</td></tr>
+<tr><td><code>AuthServiceImplTest</code></td><td>Register, login, refresh, logout, token behavior.</td></tr>
+<tr><td><code>LinkedInOAuthServiceImplTest</code></td><td>Authorization URL, nonce-present/nonce-omitted cases, userinfo mapping, object locale, minimal profile support.</td></tr>
+<tr><td>Service tests for campaign, connection, opportunity, outreach, profile, settings</td><td>Core CRUD/business behavior of implemented modules.</td></tr>
+</tbody>
+</table>
+
+<h3>13.2 Frontend tests</h3>
+<p>Commands used: <code>npm run build</code> and <code>npm test -- --watch=false</code>. Build passed. Tests: 16/16 passed.</p>
+<table>
+<thead><tr><th>Spec file</th><th>Coverage</th></tr></thead>
+<tbody>
+<tr><td><code>app.spec.ts</code></td><td>Root component creation and router outlet rendering.</td></tr>
+<tr><td><code>auth.service.spec.ts</code></td><td>Login stores session and logout posts refresh token and clears storage.</td></tr>
+<tr><td><code>current-user.service.spec.ts</code></td><td>LinkedIn picture fallback, ReferLink avatar priority, display name fallback, single-load deduplication.</td></tr>
+<tr><td><code>linkedin-oauth-api.service.spec.ts</code></td><td>Exchange, complete registration, status, disconnect, and link methods.</td></tr>
+<tr><td><code>auth.interceptor.spec.ts</code></td><td>Bearer token on protected requests/status and 401 refresh/retry behavior.</td></tr>
+<tr><td><code>linkedin-callback.guard.spec.ts</code></td><td>Happy path, error deferral, email-required deferral, and exchange failure redirect.</td></tr>
+</tbody>
+</table>
+
+<h3>13.3 Not covered by automated tests</h3>
+<ul>
+  <li>No end-to-end browser tests are configured.</li>
+  <li>No dedicated WebMvc/controller integration tests are present.</li>
+  <li>Some UI pages/dialogs/validators are not unit tested directly.</li>
+  <li>Netlify/Render deployment is verified manually with HTTP checks rather than automated deployment tests.</li>
+</ul>
+
+<h2 class="section">14. Current Status, Limitations, and Next Improvements</h2>
+
+<h3>14.1 Current status</h3>
+<ul>
+  <li>Frontend and backend production services are deployed and responding.</li>
+  <li>Email/password authentication works with JWT access/refresh tokens.</li>
+  <li>LinkedIn OAuth/OIDC sign-in and linking are implemented with secure validation.</li>
+  <li>Render/Netlify/LinkedIn redirect configuration has been aligned.</li>
+  <li>Profile/avatar/current-user data is centralized and consistent.</li>
+  <li>All implemented backend and frontend tests pass.</li>
+</ul>
+
+<h3>14.2 Known limitations</h3>
+<ul>
+  <li>Forgot-password and reset-password pages are UI-only until backend endpoints exist.</li>
+  <li>Some backend controllers/services/repositories/mappers/enums are empty placeholders for future modules.</li>
+  <li>Google Gmail/Auth dependencies and Spring Data JDBC starter are declared but unused.</li>
+  <li>OAuth rate limiting is process-local in memory; no Redis is used.</li>
+  <li>LinkedIn data remains limited to OIDC profile/email claims; no automation or network expansion is implemented.</li>
+  <li>Connection/outreach avatars use initials because those DTOs do not carry image URLs.</li>
+  <li>Some diagnostic console logs remain in LinkedIn frontend callback code.</li>
+</ul>
+
+<h3>14.3 Recommended next improvements</h3>
+<ol>
+  <li>Remove unused dependencies and empty placeholder files or implement them intentionally.</li>
+  <li>Move OAuth rate limiting to Redis for multi-instance production safety.</li>
+  <li>Add controller/WebMvc tests and a small Playwright/Cypress smoke test for login and LinkedIn callback.</li>
+  <li>Implement real forgot/reset password endpoints before enabling those UI flows.</li>
+  <li>Replace process-local in-memory OAuth stores if Render scales to multiple backend instances.</li>
+  <li>Add structured monitoring/alerting around OAuth callback errors and refresh failures.</li>
+</ol>
+
+<h2 class="section">15. Resume-Ready Project Points</h2>
+<p>These four ATS-friendly points were added to the resume Projects section with the live demo link <code>https://linkdrefferal.netlify.app/</code>:</p>
+<ol>
+  <li>Built a full-stack referral platform with Angular and Spring Boot, implementing secure registration, JWT-based login, session persistence, protected routes, REST API integration, and responsive dashboards.</li>
+  <li>Implemented LinkedIn Sign In with LinkedIn using OpenID Connect with state and nonce validation, JWKS signature verification, issuer, audience and expiry checks, authorization-code exchange, account linking, status and disconnect flows.</li>
+  <li>Developed OAuth callback handling, API interceptor, centralized current-user service, profile avatar upload and fallback, and connected-account UI across login, dashboard, profile and settings screens.</li>
+  <li>Deployed the Angular frontend to Netlify and Spring Boot backend to Render with environment-based configuration and CORS; validated authentication flows with 26 backend and 16 frontend tests.</li>
+</ol>
+
+<h2 class="section">16. Appendix: Key File Map</h2>
+<table>
+<thead><tr><th>Area</th><th>Important paths</th></tr></thead>
+<tbody>
+<tr><td>Frontend root</td><td><code>C:\Projects\MyProject\linkdlnrefferal\frontend</code></td></tr>
+<tr><td>Frontend routes</td><td><code>src\app\app.routes.ts</code></td></tr>
+<tr><td>Frontend config</td><td><code>src\environments\environment.ts</code>, <code>src\environments\environment.production.ts</code>, <code>netlify.toml</code>, <code>angular.json</code></td></tr>
+<tr><td>Frontend auth</td><td><code>src\app\core\services\auth.service.ts</code>, <code>token-storage.service.ts</code>, <code>auth-api.service.ts</code>, <code>auth-refresh-client.service.ts</code>, <code>src\app\core\interceptors\auth.interceptor.ts</code></td></tr>
+<tr><td>Frontend LinkedIn</td><td><code>src\app\core\guards\linkedin-callback.guard.ts</code>, <code>linkedin-oauth-api.service.ts</code>, <code>src\app\auth\linkedin-callback\linkedin-callback.component.*</code></td></tr>
+<tr><td>Current user/profile</td><td><code>src\app\core\services\current-user.service.ts</code>, <code>profiles-api.service.ts</code>, <code>src\app\shared\components\user-avatar\user-avatar.component.*</code></td></tr>
+<tr><td>Backend root</td><td><code>C:\Projects\MyProject\linkdlnrefferal\backend\linkdlnrefferal</code></td></tr>
+<tr><td>Backend config</td><td><code>src\main\resources\application.properties</code>, <code>src\main\java\...\config\SecurityConfig.java</code>, <code>LinkedInOAuthProperties.java</code>, <code>Dockerfile</code>, <code>pom.xml</code></td></tr>
+<tr><td>Backend auth/LinkedIn</td><td><code>controller\AuthController.java</code>, <code>controller\LinkedInOAuthController.java</code>, <code>service\impl\AuthServiceImpl.java</code>, <code>service\impl\LinkedInOAuthServiceImpl.java</code></td></tr>
+<tr><td>Backend OIDC</td><td><code>security\LinkedInOidcTokenValidator.java</code>, <code>security\LinkedInOAuthRateLimiter.java</code>, <code>security\jwt\JwtService.java</code>, <code>security\jwt\JwtAuthenticationFilter.java</code></td></tr>
+<tr><td>Database migrations</td><td><code>src\main\resources\db\migration\V1__*.sql</code> through <code>V15__allow_null_linkedin_oauth_state_nonce.sql</code></td></tr>
+<tr><td>Tests</td><td>Backend <code>src\test\java\...</code>; frontend <code>src\app\**\*.spec.ts</code></td></tr>
+</tbody>
+</table>
+
+<h2 class="section">17. Glossary</h2>
+<table>
+<thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>OAuth 2.0</td><td>Authorization framework used to obtain limited access without sharing passwords.</td></tr>
+<tr><td>OpenID Connect / OIDC</td><td>Identity layer on OAuth 2.0 that provides an ID token with user identity claims.</td></tr>
+<tr><td>ID token</td><td>Signed JWT issued by LinkedIn that proves authentication and identity claims.</td></tr>
+<tr><td>JWKS</td><td>JSON Web Key Set used to verify signed JWTs.</td></tr>
+<tr><td>State</td><td>Random CSRF value created by ReferLink and checked on OAuth callback.</td></tr>
+<tr><td>Nonce</td><td>Optional OIDC value binding an ID token to an authorization request when supported.</td></tr>
+<tr><td>Access token</td><td>Short-lived ReferLink JWT used to call protected APIs.</td></tr>
+<tr><td>Refresh token</td><td>Longer-lived token used to obtain new access/refresh token pairs.</td></tr>
+<tr><td>Flyway</td><td>Database migration tool that applies versioned SQL schema changes.</td></tr>
+<tr><td>SPA fallback</td><td>Server rewrite that serves <code>index.html</code> for client-side routes.</td></tr>
+<tr><td>Signal</td><td>Angular reactive state primitive used throughout the frontend.</td></tr>
+</tbody>
+</table>
+
+<div class="callout" style="margin-top:8mm;">
+  <p><strong>Document end.</strong> This PDF documents the implementation status and rationale as of 26 November 2026.</p>
+</div>
+
+</body>
+</html>

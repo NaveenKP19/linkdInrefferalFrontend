@@ -171,6 +171,14 @@ export const routes: Routes = [
         data: { title: 'Follow-ups' },
       },
       {
+        path: 'notifications',
+        loadComponent: () =>
+          import('./features/notifications/pages/notifications-page/notifications-page.component').then(
+            (module) => module.NotificationsPageComponent,
+          ),
+        data: { title: 'Notifications' },
+      },
+      {
         path: 'analytics',
         loadComponent: () =>
           import('./features/analytics/pages/analytics-page/analytics-page.component').then(

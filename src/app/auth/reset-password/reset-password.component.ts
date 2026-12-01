@@ -1,7 +1,9 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 
+import { AuthService } from '../../core/services/auth.service';
+import { apiErrorMessage } from '../../core/utils/api-error';
 import { passwordMatchValidator } from '../../shared/validators/form.validators';
 
 @Component({
@@ -13,9 +15,15 @@ import { passwordMatchValidator } from '../../shared/validators/form.validators'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ResetPasswordComponent {
+  private readonly auth = inject(AuthService);
+  private readonly route = inject(ActivatedRoute);
+
   readonly submitted = signal(false);
+  readonly submitting = signal(false);
   readonly passwordVisible = signal(false);
-  readonly message = signal('');
+  readonly success = signal(false);
+  readonly errorMessage = signal('');
+  readonly resetToken = signal('');
 
   readonly form = new FormGroup(
     {
@@ -30,6 +38,10 @@ export class ResetPasswordComponent {
     },
     { validators: [passwordMatchValidator('newPassword', 'confirmPassword')] },
   );
+
+  constructor() {
+    this.resetToken.set(this.route.snapshot.queryParamMap.get('token') ?? '');
+  }
 
   hasError(field: 'newPassword' | 'confirmPassword', error: string): boolean {
     const control = this.form.controls[field];
@@ -49,13 +61,30 @@ export class ResetPasswordComponent {
 
   onSubmit(): void {
     this.submitted.set(true);
+    this.errorMessage.set('');
+
+    if (!this.resetToken()) {
+      this.errorMessage.set('This password reset link is missing a token. Request a new link.');
+      return;
+    }
 
     if (this.form.invalid) {
       return;
     }
 
-    this.message.set(
-      'Password reset is unavailable until the backend exposes a reset endpoint.',
-    );
+    this.submitting.set(true);
+    this.auth.resetPassword(this.resetToken(), this.form.getRawValue().newPassword).subscribe({
+      next: () => {
+        this.submitting.set(false);
+        this.success.set(true);
+        this.form.reset();
+      },
+      error: (error: unknown) => {
+        this.submitting.set(false);
+        this.errorMessage.set(
+          apiErrorMessage(error, 'Unable to reset your password. Request a new link.'),
+        );
+      },
+    });
   }
 }

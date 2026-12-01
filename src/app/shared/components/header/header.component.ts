@@ -1,6 +1,8 @@
+import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
+  OnInit,
   computed,
   inject,
   output,
@@ -12,24 +14,27 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { filter, map, startWith } from 'rxjs';
 
+import { AppNotification } from '../../../core/models/notification.model';
+import { NotificationsService } from '../../../core/services/notifications.service';
 import { CurrentUserService } from '../../../core/services/current-user.service';
 import { UserAvatarComponent } from '../user-avatar/user-avatar.component';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, MatMenuModule, MatTooltipModule, UserAvatarComponent],
+  imports: [DatePipe, RouterLink, MatMenuModule, MatTooltipModule, UserAvatarComponent],
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HeaderComponent {
+export class HeaderComponent implements OnInit {
   readonly toggleSidebar = output<void>();
   readonly openMobileMenu = output<void>();
   readonly logout = output<void>();
 
   private readonly router = inject(Router);
   private readonly currentUser = inject(CurrentUserService);
+  readonly notifications = inject(NotificationsService);
 
   readonly searchTerm = signal('');
 
@@ -46,6 +51,31 @@ export class HeaderComponent {
 
   readonly displayName = this.currentUser.displayName;
   readonly avatarUrl = this.currentUser.avatarUrl;
+
+  ngOnInit(): void {
+    this.notifications.load();
+  }
+
+  onNotificationsOpen(): void {
+    this.notifications.load();
+  }
+
+  openNotification(notification: AppNotification): void {
+    if (!notification.read) {
+      this.notifications.markRead(notification.id);
+    }
+    this.router.navigateByUrl(notification.actionUrl || '/notifications');
+  }
+
+  notificationIcon(notification: AppNotification): string {
+    if (notification.type === 'FOLLOW_UP_REMINDER') {
+      return 'bi-alarm';
+    }
+    if (notification.type === 'APPLICATION_STATUS') {
+      return 'bi-file-earmark-text';
+    }
+    return 'bi-send';
+  }
 
   onSearchInput(event: Event): void {
     this.searchTerm.set((event.target as HTMLInputElement).value);

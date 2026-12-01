@@ -51,6 +51,7 @@ export class SidebarComponent {
   ];
 
   readonly accountItems: NavigationItem[] = [
+    { label: 'Notifications', route: '/notifications', icon: 'bi-bell' },
     { label: 'Settings', route: '/settings', icon: 'bi-gear' },
     { label: 'Help & Support', route: '/help', icon: 'bi-question-circle' },
   ];

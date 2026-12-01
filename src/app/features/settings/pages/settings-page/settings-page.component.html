@@ -114,6 +114,81 @@
           </div>
         </div>
       </article>
+
+      <article class="rl-card settings-page__card mt-3">
+        <h2 class="rl-section-title">Password</h2>
+        <p class="rl-muted">
+          @if (requiresCurrentPassword) {
+            Update the password used to sign in to ReferLink.
+          } @else {
+            Add a password so you can also sign in without LinkedIn.
+          }
+        </p>
+
+        @if (passwordMessage()) {
+          <div class="alert alert-success py-2" role="status">{{ passwordMessage() }}</div>
+        }
+
+        @if (passwordError()) {
+          <div class="alert alert-danger py-2" role="alert">{{ passwordError() }}</div>
+        }
+
+        <form [formGroup]="passwordForm" (ngSubmit)="onSetPassword()" novalidate>
+          @if (requiresCurrentPassword) {
+            <div class="mb-3">
+              <label class="form-label" for="current-password">Current password</label>
+              <input
+                id="current-password"
+                class="form-control"
+                type="password"
+                autocomplete="current-password"
+                formControlName="currentPassword"
+              />
+            </div>
+          }
+
+          <div class="mb-3">
+            <label class="form-label" for="new-password">New password</label>
+            <input
+              id="new-password"
+              class="form-control"
+              type="password"
+              autocomplete="new-password"
+              formControlName="newPassword"
+              [class.is-invalid]="
+                hasPasswordError('newPassword', 'required') ||
+                hasPasswordError('newPassword', 'minlength')
+              "
+            />
+            @if (hasPasswordError('newPassword', 'required')) {
+              <div class="invalid-feedback d-block">New password is required.</div>
+            } @else if (hasPasswordError('newPassword', 'minlength')) {
+              <div class="invalid-feedback d-block">Use at least 8 characters.</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="confirm-password">Confirm new password</label>
+            <input
+              id="confirm-password"
+              class="form-control"
+              type="password"
+              autocomplete="new-password"
+              formControlName="confirmPassword"
+              [class.is-invalid]="hasPasswordError('confirmPassword', 'required') || passwordMismatch"
+            />
+            @if (hasPasswordError('confirmPassword', 'required')) {
+              <div class="invalid-feedback d-block">Please confirm your new password.</div>
+            } @else if (passwordMismatch) {
+              <div class="invalid-feedback d-block">Passwords do not match.</div>
+            }
+          </div>
+
+          <button class="btn btn-primary" type="submit" [disabled]="passwordSaving()">
+            {{ passwordSaving() ? 'Updating password...' : (requiresCurrentPassword ? 'Update password' : 'Set password') }}
+          </button>
+        </form>
+      </article>
     </div>
 
     <div class="col-12 col-xl-5">

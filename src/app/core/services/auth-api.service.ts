@@ -5,9 +5,12 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import {
   AuthResponse,
+  ForgotPasswordRequest,
   LoginRequest,
   RefreshTokenRequest,
   RegisterRequest,
+  ResetPasswordRequest,
+  SetPasswordRequest,
 } from '../models/auth.model';
 import { UserAccount } from '../models/user.model';
 
@@ -34,5 +37,17 @@ export class AuthApiService {
 
   me(): Observable<UserAccount> {
     return this.http.get<UserAccount>(`${this.apiUrl}/me`);
+  }
+
+  forgotPassword(request: ForgotPasswordRequest): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/forgot-password`, request);
+  }
+
+  resetPassword(request: ResetPasswordRequest): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/reset-password`, request);
+  }
+
+  setPassword(request: SetPasswordRequest): Observable<void> {
+    return this.http.put<void>(`${this.apiUrl}/password`, request);
   }
 }

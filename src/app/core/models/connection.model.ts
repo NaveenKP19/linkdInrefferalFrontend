@@ -37,3 +37,14 @@ export interface ConnectionRequest {
   tags: string[];
   notes: string;
 }
+
+export interface ConnectionImportError {
+  row: number;
+  message: string;
+}
+
+export interface ConnectionImportResponse {
+  imported: number;
+  skipped: number;
+  errors: ConnectionImportError[];
+}
